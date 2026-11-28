@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вологда 880 — песни</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #0a111d;
+    color: #f2ead9;
+    font-family: Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px 100px; }
+
+  header.hero { padding: 92px 0 54px; }
+  .eyebrow { font-size: 12px; letter-spacing: .42em; text-transform: uppercase; color: #b99a5e; margin-bottom: 26px; }
+  .hero h1 { font-size: clamp(38px, 6.4vw, 76px); line-height: 1.04; margin: 0 0 22px; font-weight: normal; letter-spacing: -.015em; }
+  .hero p { font-size: 18px; line-height: 1.66; color: #c1b49a; max-width: 620px; margin: 0; }
+
+  .index-bar {
+    position: sticky; top: 0; z-index: 20;
+    margin: 0 -28px; padding: 11px 28px;
+    background: rgba(10,17,29,.88);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(185,154,94,.26);
+    border-bottom: 1px solid rgba(185,154,94,.2);
+  }
+  .index { display: flex; flex-wrap: wrap; gap: 7px; }
+  .index::-webkit-scrollbar { display: none; }
+  .index a {
+    flex: 0 0 auto; padding: 5px 11px; text-decoration: none;
+    border: 1px solid rgba(185,154,94,.3); border-radius: 2px;
+    color: #cbbd9c; font-size: 12.5px; letter-spacing: .07em;
+    transition: background .18s, border-color .18s, color .18s;
+  }
+  .index a:hover { background: rgba(185,154,94,.16); color: #fff; }
+  .index a.on { background: #b99a5e; border-color: #b99a5e; color: #10192a; }
+
+  section.song {
+    display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 60px;
+    padding: 76px 0; border-top: 1px solid rgba(255,255,255,.065);
+    scroll-margin-top: 112px;
+  }
+  section.song:first-of-type { border-top: none; }
+
+  .cover { position: sticky; top: 76px; align-self: start; }
+  .zoom {
+    display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none;
+    position: relative; cursor: zoom-in; font: inherit; color: inherit;
+  }
+  .zoom img { width: 100%; height: auto; display: block; border-radius: 3px; box-shadow: 0 26px 64px rgba(0,0,0,.6); }
+  .zoom::after {
+    content: "\2922"; position: absolute; right: 10px; bottom: 10px;
+    width: 32px; height: 32px; display: grid; place-items: center;
+    background: rgba(10,17,29,.7); color: #e8dcc4; border-radius: 2px;
+    font-size: 16px; line-height: 1; opacity: 0; transition: opacity .2s;
+  }
+  .zoom:hover::after, .zoom:focus-visible::after { opacity: 1; }
+  .zoom:focus-visible { outline: 2px solid #b99a5e; outline-offset: 3px; }
+
+  .num { font-size: 12px; letter-spacing: .36em; text-transform: uppercase; color: #b99a5e; margin-bottom: 14px; }
+  section.song h2 { font-size: clamp(26px, 3.2vw, 42px); line-height: 1.14; margin: 0 0 14px; font-weight: normal; }
+  .sig {
+    font-size: 11.5px; letter-spacing: .19em; text-transform: uppercase; color: #8d99ae;
+    margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid rgba(185,154,94,.2);
+  }
+
+  .block { margin-bottom: 32px; }
+  .blabel { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: #b99a5e; margin-bottom: 11px; }
+  .btext { font-size: 18.5px; line-height: 1.62; color: #ebe0ca; }
+  .gap { display: block; height: 15px; }
+
+  .nav-next { margin-top: 44px; }
+  .next {
+    display: block; text-decoration: none; color: #d8caa8;
+    border: 1px solid rgba(185,154,94,.26); border-left: 2px solid #b99a5e;
+    padding: 14px 18px; font-size: 15px; line-height: 1.45;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .next:hover { background: rgba(185,154,94,.1); color: #fff; border-color: #b99a5e; }
+  .next-k { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #b99a5e; margin-right: 8px; }
+  .arw { color: #b99a5e; }
+
+  .lb {
+    position: fixed; inset: 0; z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 28px;
+    background: rgba(5,9,16,.96);
+  }
+  .lb.on { display: flex; }
+  .lb figure {
+    margin: 0; display: flex; flex-direction: column; align-items: center;
+    max-width: 100%; max-height: 100%; min-width: 0; min-height: 0;
+  }
+  .lb img {
+    max-width: 100%; max-height: 84vh; width: auto; height: auto; display: block;
+    box-shadow: 0 40px 120px rgba(0,0,0,.75); border-radius: 3px;
+  }
+  .lb figcaption {
+    margin-top: 16px; text-align: center; color: #cbbd9c;
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase; line-height: 1.7;
+    max-width: 100%; padding: 0 12px;
+  }
+  .lb figcaption .hint { display: block; color: #7a86a0; letter-spacing: .1em; margin-top: 6px; }
+  .lb button {
+    position: absolute; border: 0; background: rgba(255,255,255,.06); color: #e8dcc4;
+    cursor: pointer; border-radius: 2px; font-family: inherit; transition: background .2s, color .2s;
+  }
+  .lb button:hover { background: rgba(185,154,94,.35); color: #fff; }
+  .lb .lb-close { top: 18px; right: 18px; width: 44px; height: 44px; font-size: 26px; line-height: 1; }
+  .lb .lb-prev, .lb .lb-next { top: 50%; transform: translateY(-50%); width: 48px; height: 72px; font-size: 28px; line-height: 1; }
+  .lb .lb-prev { left: 16px; }
+  .lb .lb-next { right: 16px; }
+
+  footer {
+    margin-top: 70px; padding-top: 36px; border-top: 1px solid rgba(185,154,94,.26);
+    font-size: 13.5px; line-height: 1.75; color: #8d99ae;
+  }
+
+  @media (max-width: 900px) {
+    section.song { grid-template-columns: 1fr; gap: 28px; padding: 54px 0; }
+    .cover { position: static; max-width: 420px; }
+    .wrap { padding: 0 20px 70px; }
+    .index-bar { margin: 0 -20px; padding: 9px 20px; }
+    section.song { scroll-margin-top: 152px; }
+    header.hero { padding: 60px 0 38px; }
+    .btext { font-size: 17.5px; }
+    .lb .lb-prev, .lb .lb-next { width: 40px; height: 56px; font-size: 22px; }
+    .lb .lb-prev { left: 6px; } .lb .lb-next { right: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Вологда 880 · песни</div>
+    <h1>Город в стихах<br>и голосах</h1>
+    <p>Тексты песен юбилейного альбома «Вологда 880» — от гимнографии середины XVII века до стихов наших современников.</p>
+  </header>
+</div>
+
+<div class="index-bar">
+  <div class="wrap"><nav class="index"><a href="#s-01" data-for="s-01">01</a><a href="#s-02а" data-for="s-02а">02-а</a><a href="#s-02" data-for="s-02">02</a><a href="#s-03" data-for="s-03">03</a><a href="#s-04" data-for="s-04">04</a><a href="#s-05" data-for="s-05">05</a><a href="#s-06" data-for="s-06">06</a><a href="#s-07" data-for="s-07">07</a><a href="#s-07а" data-for="s-07а">07-а</a><a href="#s-07б" data-for="s-07б">07-б</a><a href="#s-08" data-for="s-08">08</a><a href="#s-08а" data-for="s-08а">08-а</a><a href="#s-08б" data-for="s-08б">08-б</a><a href="#s-09" data-for="s-09">09</a><a href="#s-10" data-for="s-10">10</a><a href="#s-11" data-for="s-11">11</a><a href="#s-12" data-for="s-12">12</a><a href="#s-в02" data-for="s-в02">в-02</a><a href="#s-в03" data-for="s-в03">в-03</a><a href="#s-д01" data-for="s-д01">д-01</a><a href="#s-д02" data-for="s-д02">д-02</a><a href="#s-д03" data-for="s-д03">д-03</a><a href="#s-д04" data-for="s-д04">д-04</a><a href="#s-д05" data-for="s-д05">д-05</a><a href="#s-д06" data-for="s-д06">д-06</a></nav></div>
+</div>
+
+<div class="wrap">
+  <section class="song" id="s-01">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Тропарь преподобному Герасиму Вологодскому">
+        <img src="img/01.jpg" data-cap="01 · Тропарь преподобному Герасиму Вологодскому" alt="Тропарь преподобному Герасиму Вологодскому — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">01</div>
+      <h2>Тропарь преподобному Герасиму Вологодскому</h2>
+      <div class="sig">ГИМНОГРАФИЯ · СЕРЕДИНА XVII ВЕКА</div>
+      <div class="block">
+        <div class="blabel">Тропарь, глас 4</div>
+        <div class="btext">Яко Бесплотным единонравен<br>и преподобным сообщник, преподобне Герасиме,<br>един на Вологду пришел еси,<br>прорицая ту быти граду великому<br>и в нем святей церкви воздвигнутися<br>и святителем водворитися.<br><i class="gap"></i><br>Темже и сподобился еси<br>близ того погребен быти<br>и по преставлении своем<br>многими чудесы исцелений просиял еси.<br><i class="gap"></i><br>Молися всегда о нас,<br>яко да обрящем от Бога милость.<br><i class="gap"></i><br>Молися всегда о нас,<br>яко да обрящем от Бога милость.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-02а"><span class="next-k">дальше</span> 02-а · Насон-град <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-02а">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Насон-град">
+        <img src="img/02a.jpg" data-cap="02-а · Насон-град" alt="Насон-град — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">02-а</div>
+      <h2>Насон-град</h2>
+      <div class="sig">ФЁДОР СОЛОГУБ · 1888</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Ох ты, русский сон, уж и долог ты,<br>Уж и лют же ты, старый наш злодей.<br>Стали жители старой Вологды<br>Из Москвы к себе поджидать гостей...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Грозный царь Иван собирается<br>Царство русское обозреть кругом,<br>И на Вологду подвигается<br>Ходом медленным он большим путем.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1 (повтор)</div>
+        <div class="btext">Ох ты, русский сон, уж и долог ты,<br>Уж и лют же ты, старый наш злодей.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-02"><span class="next-k">дальше</span> 02 · Что на славной реке Вологде, во Насоне было городе <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-02">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Что на славной реке Вологде, во Насоне было городе">
+        <img src="img/02.jpg" data-cap="02 · Что на славной реке Вологде, во Насоне было городе" alt="Что на славной реке Вологде, во Насоне было городе — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">02</div>
+      <h2>Что на славной реке Вологде, во Насоне было городе</h2>
+      <div class="sig">НАРОДНАЯ ПЕСНЯ · ЗАПИСЬ 1840-Х</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Что на славной реке Вологде,<br>Во Насоне было городе,<br>Где доселе, было, Грозный царь<br>Основать хотел престольный град.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Укрепил стеной град каменный<br>Со высокими со башнями,<br>С неприступными бойницами,<br>Посреди он града церковь склал.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Город Насон, река Вологда,<br>Мать сыра земля тряхнулася,<br>Мать сыра земля тряхнулася<br>От проклятья царского.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Уж как стали после свод сводить,<br>Туда царь сам не коснел ходить,<br>Надзирал он над наемники,<br>Чтобы Божий крепче клали храм.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">Как из своду туповатова<br>Упадала плинфа красная<br>Во головушку во буйную,<br>В мудру голову во царскую.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 5</div>
+        <div class="btext">Выходил из храма нового,<br>Он садился на добра коня,<br>Уезжал он в каменну Москву,<br>Насон город проклинаючи<br>И с рекою славной Вологдой.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Город Насон, река Вологда,<br>Мать сыра земля тряхнулася,<br>Мать сыра земля тряхнулася<br>От проклятья царского.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Финальный припев</div>
+        <div class="btext">Город Насон, река Вологда,<br>Мать сыра земля тряхнулася,<br>Мать сыра земля тряхнулася<br>От проклятья царского.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-03"><span class="next-k">дальше</span> 03 · Путешествие <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-03">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Путешествие">
+        <img src="img/03.jpg" data-cap="03 · Путешествие" alt="Путешествие — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">03</div>
+      <h2>Путешествие</h2>
+      <div class="sig">МИХАИЛ МУРАВЬЁВ · 1770-е</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Прости, спокойный град, где дни мои младые<br>В сени семейственной вкушали сны златые.<br>Я твой меняю кров на пышный Петрополь,<br>Но память мне твою с собой унесть позволь.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">О Вологда, о Вологда,<br>Уже церквей твоих сокрылися кресты.<br>О Вологда, о Вологда,<br>Прости, спокойный град, прости.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Уже церквей твоих сокрылися кресты,<br>О Вологда! Поля, лишенные листвы,<br>Являют сентября дыхание сурово,<br>Но нас повсюду ждет друзей свиданье ново.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Пространство новое пред нами разверзалось,<br>Где Ухра быстрая приносит дар Шексне.<br>День целый на ее мы странствуем волне,<br>Тяжелы неводы влекут там рыболовы.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Бридж</div>
+        <div class="btext">Но память мне твою с собой унесть позволь,<br>Но память мне твою с собой унесть позволь.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-04"><span class="next-k">дальше</span> 04 · Катитеся, стихи любезныя, по воле… <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-04">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Катитеся, стихи любезныя, по воле…">
+        <img src="img/04.jpg" data-cap="04 · Катитеся, стихи любезныя, по воле…" alt="Катитеся, стихи любезныя, по воле… — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">04</div>
+      <h2>Катитеся, стихи любезныя, по воле…</h2>
+      <div class="sig">МИХАИЛ МУРАВЬЁВ · 1775</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Катитеся, стихи любезныя, по воле,<br>Как в Вологде текли, теките в Петрополе,<br>Наполните собой вы хартию сию<br>И усладите тем прискорбну жизнь мою.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">О память милых дней, в местах тех провожденных,<br>Где плод прозяб стихов, впервые насажденных!<br>Благословенна будь и ты, река моя,<br>О Вологда! вовек пребудет честь твоя.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">О Вологда! вовек пребудет честь твоя.<br>О Вологда! вовек пребудет честь твоя.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-05"><span class="next-k">дальше</span> 05 · Описание Вологды (сонет) <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-05">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Описание Вологды (сонет)">
+        <img src="img/05.jpg" data-cap="05 · Описание Вологды (сонет)" alt="Описание Вологды (сонет) — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">05</div>
+      <h2>Описание Вологды (сонет)</h2>
+      <div class="sig">МИХАИЛ МУРАВЬЁВ · 1771</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Хороших и худых собрание домов,<br>Дворян, купцов и слуг смешенье несобразно,<br>Велико множество церквей, попов, дьячков,<br>Строенья разного расположенья разно.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Подьячих и солдат, терем колодников,<br>Ребят и стариков собрание лишь праздно.<br>И целовальников, и пьяниц, кабаков<br>Хаос порядочный, смешенье многообразно.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Старух и девочек, и женщин и девиц,<br>И разных множество и непохожих лиц,<br>Птиц, кошек и зверей, собак, что носят ворот.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Заключительные строки</div>
+        <div class="btext">Итак, исполнил вот я то, что обещал,<br>И слово до конца свое я содержал,<br>Коль то не Вологда, так описал я город.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Кода</div>
+        <div class="btext">Хороших и худых собрание домов.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-06"><span class="next-k">дальше</span> 06 · Эклога <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-06">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Эклога">
+        <img src="img/06.jpg" data-cap="06 · Эклога" alt="Эклога — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">06</div>
+      <h2>Эклога</h2>
+      <div class="sig">МИХАИЛ МУРАВЬЁВ · 1771</div>
+      <div class="block">
+        <div class="blabel">Первый голос</div>
+        <div class="btext">Пастушьи прения впервые воспеваю<br>И сельски божества со страхом призываю.<br>Помедли, Вологда, останови на час<br>Поток поспешных волн, чтобы свирельный глас<br>Раздался, по твоим носясь струям прозрачным,<br>И чтоб живущие по рощам нимфы злачным,<br>Собравшися толпой ко брегу твоему,<br>Умолкли с кротостью, когда свирель возьму.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Второй голос</div>
+        <div class="btext">Вы юному певцу, о фавны, не мешайте<br>И прочь с сатирами отсюду поспешайте.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Дуэт</div>
+        <div class="btext">А ты, любитель рощ, владелец сих лугов,<br>Начальник и краса окрестных пастухов,<br>Будь юности моей советником и другом.<br>Ты музам жертвуешь и мудрости досугом.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-07"><span class="next-k">дальше</span> 07 · К Амине <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-07">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: К Амине">
+        <img src="img/07.jpg" data-cap="07 · К Амине" alt="К Амине — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">07</div>
+      <h2>К Амине</h2>
+      <div class="sig">НИКОЛАЙ ОСТОЛОПОВ · ОК. 1805</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Ах! сколь приятную картину<br>Теперь представить я могу!<br>Я вижу вдалеке Амину,<br>Сидящую на берегу,<br>Тогда как Шограш серебрится<br>Меланхолической луной,<br>И травка и цветок свежится<br>Душистой жизненной росой.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Я вижу, слышу голос милой,<br>Который, стройно согласясь<br>С гитарой томною, унылой,<br>То возвышаясь, то дробясь,<br>Мой пленный дух обворожает.<br>Я приближаюсь, всякий шаг<br>Восторг мой больше умножает;<br>Я с нею, и в ее глазах</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Блаженство всё мое читаю,<br>И не владею сам собой,<br>К ногам любезной упадаю...<br>Тут ночь покров тенистый свой<br>Спускает тихо на вселенну,<br>И мы, обнявшися, идем<br>В ту хижинку уединенну,<br>Счастливей где царей живем.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-07а"><span class="next-k">дальше</span> 07-а · Беседа с прокурором <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-07а">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Беседа с прокурором">
+        <img src="img/07a.jpg" data-cap="07-а · Беседа с прокурором" alt="Беседа с прокурором — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">07-а</div>
+      <h2>Беседа с прокурором</h2>
+      <div class="sig">ВЯЗЕМСКИЙ И ОСТОЛОПОВ · 1812</div>
+      <div class="block">
+        <div class="blabel">Куплет 1, Вяземский</div>
+        <div class="btext">Я в Вологду попал бог весть<br>Какой печальною судьбою.<br>Московский житель с ранних пор,<br>Как солнце мой увидел взор,<br>О Вологде, перед тобою<br>Я признаюсь, — не помышлял,<br>Ни в явь, ни между сновидений<br>О ней не думал, не гадал…</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2, Вяземский</div>
+        <div class="btext">Светлеет пасмурный мой взор —<br>Здесь муз любимец прокурор!<br>Не откажи ты мне во дружбе,<br>В одной считаемся мы службе,<br>Хотя и не в одних чинах —<br>Ты офицер уж заслуженный<br>И Аполлоном награжденный,<br>За вкус разборчивый в стихах:<br>А я, я рекрут новобранный<br>И на Парнасе безымянный,<br>И не заслуги никакой,<br>Как разве то, что муз служитель,<br>Прямых талантов я почтитель,<br>И потому поклонник твой!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3, Остолопов</div>
+        <div class="btext">Могу ль явиться я с повязкой,<br>С ужасной, черной головой,<br>Как с обгорелой булавой?<br>Злодеи на меня напали,<br>Ограбили и пощелкали<br>Так сильно, крепко, что чуть-чуть<br>Не привелося мне махнуть<br>Туда...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4, Остолопов</div>
+        <div class="btext">Но дело, право, не о том:<br>По чести, в незнакомый дом<br>Предстать уродом очень стыдно.<br>И так уж поневоле видно,<br>Я должен неучтивым быть,<br>Сперва тебя к себе просить.<br>Приди — прошу и ожидаю...</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-07б"><span class="next-k">дальше</span> 07-б · Воспоминание <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-07б">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Воспоминание">
+        <img src="img/07b.jpg" data-cap="07-б · Воспоминание" alt="Воспоминание — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">07-б</div>
+      <h2>Воспоминание</h2>
+      <div class="sig">ВАСИЛИЙ КРАСОВ · 1840</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Не спрашивай, чего мне стало жаль,<br>Что грустию мне память омрачило:<br>Мой друг, тоска пройдет, как прежде проходила, —<br>Я вспомнил детских лет волнующую даль,<br>Несвязную, но сладостную повесть<br>Весенних дней моих, волшебный, светлый сон.<br>Мне стало жаль его! Давно исчез уж он...<br>Укором восстает тоскующая совесть...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Наш старый дом, наш бедный городок,<br>И темные леса, и бурный мой поток,<br>И игры шумные, и первое волненье —<br>Все живо вновь в моем воображенье...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Вон дом большой чернеет над горой,<br>Заря вечерняя за лесом потухает,<br>Кругом все спит, — лишь робкою рукой<br>Она окно свое для друга открывает...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">Луна взошла, зари уж нет давно,<br>А я смотрю, влюбленный, на окно!..</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-08"><span class="next-k">дальше</span> 08 · Город Вологда есть <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-08">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Город Вологда есть">
+        <img src="img/08.jpg" data-cap="08 · Город Вологда есть" alt="Город Вологда есть — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">08</div>
+      <h2>Город Вологда есть</h2>
+      <div class="sig">НИКОЛАЙ СВЯТСКИЙ · XIX ВЕК</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Город Вологда есть,<br>В котловине стоит;<br>Я не раз имел честь<br>В этом городе быть.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Благодатный такой,<br>Летом — в зелени весь,<br>И бульвар пребольшой<br>В нем березовый есть,</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Да полсотни церквей<br>Златоглавых стоит —<br>В час молитвы святой<br>Дивным звоном гремит.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">Я от дедов слыхал<br>(И, конечно, — не вздор):<br>Грозный царь Иоанн<br>В нем построил собор.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 5</div>
+        <div class="btext">Петр Великий живал,<br>И поныне тот дом<br>Как святыня стоит,<br>Как бы память о нем.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 6</div>
+        <div class="btext">А народ-то, народ!<br>Простодушный такой,<br>Настоящий русак —<br>С чуткой, честной душой.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 7</div>
+        <div class="btext">А река-то, река!<br>Много памятных дней<br>Подарила она<br>В прошлой жизни моей!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 8</div>
+        <div class="btext">Снова мыслью лечу,<br>Вспоминаю, любя,<br>Ну, да, может, Бог даст,<br>Вновь увижу тебя?..</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-08а"><span class="next-k">дальше</span> 08-а · Улица, улица <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-08а">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Улица, улица">
+        <img src="img/08a.jpg" data-cap="08-а · Улица, улица" alt="Улица, улица — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">08-а</div>
+      <h2>Улица, улица</h2>
+      <div class="sig">ВАСИЛИЙ СИРОТИН · 1860-е</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Раз возвращаюсь домой я к себе,<br>Улица странною кажется мне.<br>Левая, правая где сторона?<br>Улица, улица, ты, брат, пьяна.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Левая, правая где сторона?<br>Улица, улица, ты, брат, пьяна.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">И фонари так неясно горят,<br>Смирно на месте никак не стоят.<br>Так и мелькают туда и сюда.<br>Эх, да вы пьяные все, господа.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Левая, правая где сторона?<br>Улица, улица, ты, брат, пьяна.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Ты что за рожи там, месяц, кривишь,<br>Глазки прищурил, так странно глядишь,<br>Лишний стаканчик хватил, брат, вина;<br>Стыдно тебе, ведь уж ты старина.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Левая, правая, где сторона?<br>Улица, улица, ты, брат, пьяна.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">С вами ль тягаться, собой рисковать?<br>Лучше к цыганкам вернуться опять.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Левая, правая, где сторона?<br>Улица, улица, ты, брат, пьяна.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-08б"><span class="next-k">дальше</span> 08-б · Свадебный причет невесты <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-08б">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Свадебный причет невесты">
+        <img src="img/08b.jpg" data-cap="08-б · Свадебный причет невесты" alt="Свадебный причет невесты — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">08-б</div>
+      <h2>Свадебный причет невесты</h2>
+      <div class="sig">ЗАПИСЬ Н. А. ИВАНИЦКОГО · 1880-е</div>
+      <div class="block">
+        <div class="blabel">Зачин</div>
+        <div class="btext">Не дуйтесь, огни пиящие<br>Со муравного жарничка.<br>Не топись-ка, восковая свеча<br>Перед чудным Спасом-образом!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Не вздымись-ка ручка правая<br>У кормильца света батюшка<br>Да на буйную головушку.<br>Не крести, кормилец-батюшка,<br>Белобразного бела лица!<br>Не спешись, кормилец-батюшка,<br>Крепко бить да по белым рукам,<br>Неволить меня бедную<br>Во великую неволюшку,<br>Во наложную заботушку,<br>На чужу дальню сторонушку,<br>Молодым, да молодешеньку,<br>Не во полном туке возрасте,<br>Во ребячьем уме-разуме!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Погляди, кормилец-батюшка,<br>На меня, на красну девушку:<br>Я тонка, будто тетивочка,<br>Зелена, будто травиночка.<br>Я без ветерка шатаюся,<br>Без дождя да уливаюся.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Желанный, кормилец-батюшка,<br>Собери-ка сродцев-сродников!<br>Приобдумай крепко думушку,<br>Поразбей-ка рукобитьице!<br>Откажи, кормилец-батюшка,<br>Злодей чужого чуженина!...</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-09"><span class="next-k">дальше</span> 09 · Собору Вологодских святых <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-09">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Собору Вологодских святых">
+        <img src="img/09.jpg" data-cap="09 · Собору Вологодских святых" alt="Собору Вологодских святых — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">09</div>
+      <h2>Собору Вологодских святых</h2>
+      <div class="sig">ГИМНОГРАФИЯ · ПРАЗДНИК С 1841</div>
+      <div class="block">
+        <div class="blabel">Тропарь, глас 8</div>
+        <div class="btext">Яко светильницы всесветлии,<br>явистеся в пределех града Вологды,<br>преподобнии отцы наши, Вологодстии чудотворцы:<br>вы бо, крест Христов от юности своея на рамена вземше,<br>усердно Тому последовали есте,<br>чистотою Бгови приближившеся,<br>от Негоже и чудес дарованием обогатистеся:<br>темже и мы, с верою к вам притекающе, умильно глаголем:<br>отцы преподобнии, молите Христа Бога<br>спастися душам нашим.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Величание</div>
+        <div class="btext">Величаем вас,<br>чудотворцы наши славнии Вологодстии,<br>страну северную лучами добродетелей озарившии<br>и образ спасения верным светоявленно показавшии.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Кондак, глас 2</div>
+        <div class="btext">Волнений множество невлажно проходяще,<br>бесплотныя враги струями слез ваших крепко погрузили есте,<br>Богомудрии и преподобнии,<br>и чудес дар приимше,<br>молите непрестанно о всех нас.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-10"><span class="next-k">дальше</span> 10 · Голос в пустоте <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-10">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Голос в пустоте">
+        <img src="img/10.jpg" data-cap="10 · Голос в пустоте" alt="Голос в пустоте — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">10</div>
+      <h2>Голос в пустоте</h2>
+      <div class="sig">ТЕКСТ ПРОЕКТА · ЗАКЛЮЧЕНИЕ ПЕРВОЙ ЧАСТИ</div>
+      <div class="block">
+        <div class="blabel">Голос</div>
+        <div class="btext">Пять веков...<br>От Герасима до первого стихотворения о Вологде — пятьсот лет.<br>Не потеряли — не было...<br>Писали в монастырях, считали годы, ставили храмы, а город в стихах не называли.<br>Первое, что мы нашли, — середина семнадцатого века...<br>А дальше пошло густо: семнадцатый, восемнадцатый, девятнадцатый.<br>И только двадцатый век молчит по другой причине...<br>Эти стихи есть.<br>Яшин написал «Вологду» в тридцать седьмом...<br>Орлов, Кустов, Дементьев, Викулов писали о городе.<br>Но закон говорит: семьдесят лет после смерти, а воевавшим — семьдесят четыре...<br>Яшин откроется в сорок третьем.<br>Орлов — в пятьдесят втором...<br>Викулов — в восьмидесятом.<br>Мы не поём их...<br>Мы называем имена и ждём.<br>Пока идут шаги.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-11"><span class="next-k">дальше</span> 11 · Молитва вологодского конвоя <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-11">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Молитва вологодского конвоя">
+        <img src="img/11.jpg" data-cap="11 · Молитва вологодского конвоя" alt="Молитва вологодского конвоя — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">11</div>
+      <h2>Молитва вологодского конвоя</h2>
+      <div class="sig">ФОЛЬКЛОР ЛАГЕРНОЙ ТРАДИЦИИ · 1920–30-е</div>
+      <div class="block">
+        <div class="blabel">Голос конвоя</div>
+        <div class="btext">Вологодский конвой шуток не понимает.<br>Шаг влево — агитация.<br>Шаг вправо — провокация.<br>Прыжок вверх — побег.<br>Стреляю без предупреждения.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Плач без слов</div>
+        <div class="btext">О-о-о... о-о-о...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Голос конвоя</div>
+        <div class="btext">Шаг влево — агитация.<br>Шаг вправо — провокация.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Плач без слов</div>
+        <div class="btext">О-о-о... о-о-о...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Голос конвоя</div>
+        <div class="btext">Стреляю без предупреждения.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-12"><span class="next-k">дальше</span> 12 · Город Вологда красивый <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-12">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Город Вологда красивый">
+        <img src="img/12.jpg" data-cap="12 · Город Вологда красивый" alt="Город Вологда красивый — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">12</div>
+      <h2>Город Вологда красивый</h2>
+      <div class="sig">ЧАСТУШКИ · ЗАПИСИ XX ВЕКА</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Город Вологда красивый,<br>Красит Вологду вокзал.<br>Я ни с кем гулять не буду,<br>Строго милый наказал.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Город Волог(ы)да далёко,<br>Подвигайсе ближе к нам.<br>У миня и у товарочки<br>Живут милЫе там.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Дорогая моя Нюра,<br>Нюра из-под Вологды,<br>Давай, Нюра, погуляем,<br>Пока обе молоды.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Город Вологда красивый,<br>Красит Вологду вокзал.<br>Я ни с кем гулять не буду,<br>Строго милый наказал.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-в02"><span class="next-k">дальше</span> в-02 · Родилась я в Вологде, городе спокойном… <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-в02">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Родилась я в Вологде, городе спокойном…">
+        <img src="img/v02.jpg" data-cap="в-02 · Родилась я в Вологде, городе спокойном…" alt="Родилась я в Вологде, городе спокойном… — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">в-02</div>
+      <h2>Родилась я в Вологде, городе спокойном…</h2>
+      <div class="sig">АЛЕВТИНА КАМКОВА · 1999</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Родилась я в Вологде, городе спокойном,<br>Где на каждой улице древние дома,<br>Где собор построен был итальянским зодчим,<br>Как в земле московской здание Кремля.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Поднималась много раз я на колокольню,<br>И пейзаж открывшийся радовал мне глаз.<br>И дома старинные утопали в зелени,<br>Купола церквушек освещались враз.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Извивалась речка лентой голубою,<br>И баржа тянула бревна по реке.<br>В купальню залезали малыши гурьбою,<br>И виднелась пристань вдалеке.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">Вспоминаю я дом, где прошло мое детство:<br>Деревянный, большой, даже в два этажа.<br>Палисадник у дома, скамья у крылечка –<br>Это светлая, дальняя юность моя!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 5</div>
+        <div class="btext">Вот парадный подъезд, вот холодные сени,<br>Вот подъем на чердак, где сушилось белье.<br>Поднималась туда я, скрипели ступени,<br>Но дышалось и думалось там так легко!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 6</div>
+        <div class="btext">Помню вход со двора и дверной колокольчик,<br>Пять ступенек крыльца, деревянный забор<br>И ворота с засовом, проход сквозь калитку,<br>Любимый, желанный наш маленький двор.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 7</div>
+        <div class="btext">Собирались в нем в летнюю пору подростки,<br>Мальчишки, девчонки и вся детвора.<br>Скрипели качели, гиганты взлетали,<br>И в прятки играли, пока не кричали нам: «Дети, пора!»</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 8</div>
+        <div class="btext">Хоть есть приходилось порой не досыта,<br>И одежда от моды была далека,<br>Но бедное детство мной не забыто,<br>А жизнь мне казалась легка!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 9</div>
+        <div class="btext">Росла беззаботной, веселой, наивной,<br>Ведь младшим ребенком в семье я была,<br>И верила в дружбу, любовь, справедливость,<br>В красивую жизнь и благие дела.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 10</div>
+        <div class="btext">Минуло все в безвозвратное прошлое,<br>Уехать пришлось из родного гнезда,<br>Но снится ночами мне тихая, ясная,<br>Такая прекрасная Вологда! Да!</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-в03"><span class="next-k">дальше</span> в-03 · В промокшей северной деревне <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-в03">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: В промокшей северной деревне">
+        <img src="img/v03.jpg" data-cap="в-03 · В промокшей северной деревне" alt="В промокшей северной деревне — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">в-03</div>
+      <h2>В промокшей северной деревне</h2>
+      <div class="sig">АНДРЕЙ КОКОВ · 1996</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">В промокшей северной деревне<br>куда ни кинь — везде забор,<br>да архаичные деревья<br>мой ограничивают двор.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">И снова — мысли, и не спится.<br>Погасло небо за рекой.<br>В окно боярышник стучится<br>колючей жилистой рукой.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Повремени ещё, помедли,<br>осенний ангел, редкий гость,<br>зайди в дождливый заповедник<br>и пригуби рябины гроздь.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Я выйду в ночь, развесив уши,<br>и слышу: шифером гремя<br>на крышу падают не груши,<br>а просто слёзы сентября.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Повремени ещё, помедли,<br>осенний ангел, редкий гость,<br>зайди в дождливый заповедник<br>и пригуби рябины гроздь.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-д01"><span class="next-k">дальше</span> д-01 · Про Вологду <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-д01">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Про Вологду">
+        <img src="img/d01.jpg" data-cap="д-01 · Про Вологду" alt="Про Вологду — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">д-01</div>
+      <h2>Про Вологду</h2>
+      <div class="sig">ПАВЕЛ ТИМОФЕЕВ · 2010</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Если от Москвы — на север,<br>С Петербурга — на восток,<br>То окажется, что все мы<br>Попадаем в городок.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Он известен стал однажды<br>В тот же год, что и Москва.<br>Здесь есть кремль, с часами башня —<br>Золотая голова.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Вологда — эй-ей-ей!<br>Ввысь стремись, душа!<br>Вологда — богатей<br>Счастьем вологжан!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Разговор течёт нескорый,<br>«О» растянуто в словах.<br>Здесь морозные узоры<br>Заплетают в кружевах.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">Здесь проходит путь на север<br>К ДедМорозу, к бороде.<br>Ну а маслица вкуснее<br>Не найдёте вы нигде!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев (повтор)</div>
+        <div class="btext">Вологда — эй-ей-ей!<br>Ввысь стремись, душа!<br>Вологда — богатей<br>Счастьем вологжан!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 5</div>
+        <div class="btext">А придётся поневоле<br>Ехать в дали лес валить —<br>То известного конвоя<br>Никогда вам не забыть!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 6</div>
+        <div class="btext">Этот славный русский город<br>Будет здравствовать всегда...<br>Ну а мы все скажем хором:<br>Это город — ВО-ЛОГ-ДА!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев (финальный)</div>
+        <div class="btext">Вологда — эй-ей-ей!<br>Ввысь стремись, душа!<br>Вологда — богатей<br>Счастьем вологжан!</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-д02"><span class="next-k">дальше</span> д-02 · Заказывайте экскурсии! <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-д02">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Заказывайте экскурсии!">
+        <img src="img/d02.jpg" data-cap="д-02 · Заказывайте экскурсии!" alt="Заказывайте экскурсии! — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">д-02</div>
+      <h2>Заказывайте экскурсии!</h2>
+      <div class="sig">ПАВЕЛ ТИМОФЕЕВ · 2020</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Приезжайте к нам, панове!<br>Ждём вас в центре, в Адголове!<br>Вам экскурсии готовы,<br>Встреча возле буквы «О».<br>Вам покажут близь и дали,<br>Вам расскажут, как жил Сталин,<br>Карамзин, Есенин, Ганин,<br>И Гаврилин, и Гаркалин,<br>И Кандинский жил и мало ли<br>Народу здесь прошло?</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Буква «О» здесь в каждом слове,<br>Здесь на «О» мычат коровы,<br>Гид, ретивый и толковый<br>Просто так не даст соврать!<br>Жизнь идёт здесь непростая,<br>Здесь течёт вода святая,<br>Незадорого до края<br>Можно литров пять набрать.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Пушкин здесь доволен бюстом,<br>Пёсик мочит столбик с плюсом,<br>Букву «О» пришлось приплюснуть,<br>Чтоб не путали с нулём.<br>Берега здесь стали вровень,<br>Турагенства наготове,<br>В нашем славном Адголове<br>Мы всегда кого-то ждём!</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-д03"><span class="next-k">дальше</span> д-03 · Нежность <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-д03">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Нежность">
+        <img src="img/d03.jpg" data-cap="д-03 · Нежность" alt="Нежность — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">д-03</div>
+      <h2>Нежность</h2>
+      <div class="sig">ЮЛИЯ БЕЛЯКОВА · 2026</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Я пройдусь по Вологде родной,<br>Налюбуюсь ею всей душой.<br>Здесь тенистые аллеи и старинный сквер,<br>В городской кофейне я возьму эклер.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Пусть не знаю, что в афишах и кино —<br>Неважно это, право, всё равно.<br>Бегут года, сплетаясь в долгий след,<br>Пестрят киоски заголовками газет.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Я возвращаюсь в этот безмятежный дом,<br>Где с детства каждый уголок знаком,<br>Здесь тишина звучит, как добрый слог,<br>Укроюсь в нём от бурь и от тревог.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Ведь этот дом — мой тихий островок,<br>Мой тёплый свет среди чужих дорог.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-д04"><span class="next-k">дальше</span> д-04 · Вологодские ритмы <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-д04">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Вологодские ритмы">
+        <img src="img/d04.jpg" data-cap="д-04 · Вологодские ритмы" alt="Вологодские ритмы — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">д-04</div>
+      <h2>Вологодские ритмы</h2>
+      <div class="sig">ЛАРИСА ВЛАДЫКИНА · 2025</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Колокольным звоном разнесётся<br>Над спокойной, тихою рекой:<br>Лето обязательно вернётся, не прощается оно ещё с тобой...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">От кустов уже несёт прохладой,<br>И в ложбинках стелется туман.<br>Город мой рябиной красной пьяный,<br>Шелестит тихонечко бурьян...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Не скосили. Может быть, нарочно:<br>Там, в бурьяне, пели соловьи...<br>По весне, когда ты осторожно<br>Говорил со мною о любви...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">Город древний и провинциальный,<br>Чопорно зашторивает окна.<br>Слышно, как играют на баяне.<br>Или показалось? Вот, замолкло...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 5</div>
+        <div class="btext">Ближе к центру – яркая подсветка.<br>Но не видно вроде ни души...<br>Хрустнула надломленная ветка<br>Словно гром раздавшийся в тиши.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 6</div>
+        <div class="btext">Город засыпает, завтра рано<br>Побежит по школам ребятня.<br>Спать пора. Пойду домой. Устала.<br>Здесь не хулиганьте без меня...</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-д05"><span class="next-k">дальше</span> д-05 · Навсегда <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-д05">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Навсегда">
+        <img src="img/d05.jpg" data-cap="д-05 · Навсегда" alt="Навсегда — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">д-05</div>
+      <h2>Навсегда</h2>
+      <div class="sig">ОЛЕГ АНДРЕЕВ · 2026</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Гитара в руках — и вся жизнь на бегу:<br>Танцы, свадьбы, вокзалы, дым.<br>Я думал — играй, а любовь подождёт,<br>И она подождала. Его.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Сентябрь, колхоз, политех, коридор,<br>Толпа первокурсников — шла.<br>А в параллельной группе — зелёный плащ.<br>Взгляд через толпу — и сердце замерло.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">А река всё текла мимо домика Петра,<br>Мимо кружевных окон, мимо старых дворов.<br>Я шёл за тобой, не считая шагов,<br>И думал, что это — на всю жизнь.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Лодка у моста, июль, тёплая вода,<br>Ты в купальнике — я пропал.<br>Нырнул — и вынырнул к слезам твоим:<br>Ты думала — утонул.<br>А я смеялся — и горел стыдом.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">— Зачем ты ходишь за мной, как тень?<br>— Потому что люблю!<br>Рванул через дорогу — визг тормозов,<br>Грузовик в сантиметре. А я — всё бегу.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">А река всё текла мимо домика Петра,<br>Мимо кружевных окон, мимо старых дворов.<br>Ты меня простила — а я не подошёл.<br>И думал, что это — навсегда.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 5</div>
+        <div class="btext">Концерт, софиты, ты под руку со мной,<br>Стукнулись зубами — рассмеялись оба.<br>А через два дня — сосед-блондин:<br>Светлый, спокойный, не я.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 6</div>
+        <div class="btext">Твоя свадьба. То самое «горько».<br>Я хохотал громче всех, как чёрт.<br>Ты плакала над моими стихами.<br>Я вышел и выпил — за нас.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Бридж</div>
+        <div class="btext">А потом — горячая точка, пустыня, тишина,<br>Опасно. Неважно — я был готов ко всему.<br>Держали только старики — не лезть на рожон.<br>Врал родителям про дожди в Германии,<br>Слушал ту же, что и они, сводку погоды —<br>И считал дни.<br>И там, где было почти всё равно,<br>Я берёг в сердце то лето и зелёный плащ.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 7</div>
+        <div class="btext">Вернулся — и вином глушил тишину,<br>Струной да чужими дворами.<br>Потом пришла та, что люблю до сих пор.<br>Я всё бежал. А надо было — беречь.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Финальный припев</div>
+        <div class="btext">А река всё течёт, всё мимо домика Петра,<br>Мимо кружева окон, мимо тихих дворов.<br>Я — дурак, я всё понимал, но молчал,<br>Прости меня, девушка в зелёном плаще.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-д06"><span class="next-k">дальше</span> д-06 · Там, где свет не гаснет <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-д06">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Там, где свет не гаснет">
+        <img src="img/d06.jpg" data-cap="д-06 · Там, где свет не гаснет" alt="Там, где свет не гаснет — обложка" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">д-06</div>
+      <h2>Там, где свет не гаснет</h2>
+      <div class="sig">НАТАЛЬЯ СОРОКИНА · 2026</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Там, где небо ложится на крыши домов,<br>Где закат рисует золотом мягких тонов.<br>Не нужны слова — достаточно взгляда в окно,<br>Чтобы сердцу вдруг стало спокойно и тепло.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Пусть бегут поезда, города и огни,<br>А у нас здесь — дыхание самой тишины.<br>И в этом дивном месте, где время не спешит,<br>Любовь становится честней — и сердце хранит.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Вологда… как тихий свет в груди,<br>Как обещание: счастья впереди.<br>Пусть мир кружится, шумит и зовёт,<br>Но здесь живёт то, что сердце бережёт.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Ветер шепчет листве, будто знает секрет,<br>Будто помнит все наши «когда-то» и «нет».<br>Но сегодня — только «да», только тёплый свет,<br>Только ты, и я, и этот миг — навек.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">Даже если где-то вьюги поют,<br>Здесь — тихий дом, здесь — уютный приют.<br>Красный мост соединяет берега —<br>Так и судьба нас соединила навсегда.<br>Мы держим друг друга, не отпуская,<br>В этом маленьком, но таком большом рае.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Вологда… как тихий свет в груди,<br>Как обещание: счастья впереди.<br>Пусть мир кружится, шумит и зовёт,<br>Но здесь живёт то, что сердце бережёт.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Кода</div>
+        <div class="btext">Вологда…<br>Свет в окне…<br>Ты и я…<br>Навсегда…</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#top"><span class="next-k">в начало</span> <span class="arw">↑</span></a></div>
+    </div>
+  </section>
+  <footer>
+    Прототип витрины: 25 песен из 30. Остальные добавляются по мере разбора Suno-материалов.<br>
+    «Вологда 880» · к 880-летию города, 2027
+  </footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр обложки">
+  <button class="lb-prev" type="button" aria-label="Предыдущая обложка">‹</button>
+  <button class="lb-next" type="button" aria-label="Следующая обложка">›</button>
+  <button class="lb-close" type="button" aria-label="Закрыть">×</button>
+  <figure>
+    <img id="lb-img" alt="">
+    <figcaption><span id="lb-cap"></span><span class="hint">← → листать · Esc закрыть</span></figcaption>
+  </figure>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".index a"));
+  var strip = document.querySelector(".index");
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("data-for")] = a; });
+
+  function activate(id) {
+    links.forEach(function (a) { a.classList.remove("on"); });
+    var a = byId[id];
+    if (!a) return;
+    a.classList.add("on");
+    var left = a.offsetLeft - strip.clientWidth / 2 + a.offsetWidth / 2;
+    strip.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }
+
+  var seen = {};
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+    var best = null, bestR = 0;
+    Object.keys(seen).forEach(function (k) { if (seen[k] > bestR) { bestR = seen[k]; best = k; } });
+    if (best) activate(best);
+  }, { rootMargin: "-64px 0px -45% 0px", threshold: [0.02, 0.15, 0.4, 0.75] });
+
+  document.querySelectorAll("section.song").forEach(function (s) { obs.observe(s); });
+  activate(links[0].getAttribute("data-for"));
+})();
+
+(function () {
+  var lb = document.getElementById("lb");
+  var lbImg = document.getElementById("lb-img");
+  var lbCap = document.getElementById("lb-cap");
+  var items = Array.prototype.slice.call(document.querySelectorAll(".zoom img"));
+  var idx = 0;
+  var lastFocus = null;
+
+  function show(i) {
+    idx = (i + items.length) % items.length;
+    var im = items[idx];
+    lbImg.src = im.src;
+    lbImg.alt = im.alt;
+    lbCap.textContent = im.getAttribute("data-cap") || "";
+    lb.classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function close() {
+    lb.classList.remove("on");
+    lbImg.removeAttribute("src");
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  function step(d) { show(idx + d); }
+
+  items.forEach(function (im, i) {
+    im.parentNode.addEventListener("click", function () { lastFocus = im.parentNode; show(i); });
+  });
+
+  document.querySelector(".lb-close").addEventListener("click", close);
+  document.querySelector(".lb-prev").addEventListener("click", function () { step(-1); });
+  document.querySelector(".lb-next").addEventListener("click", function () { step(1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("on")) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+})();
+</script>
+</body>
+</html>
