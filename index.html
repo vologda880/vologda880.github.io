@@ -86,6 +86,57 @@
   .next-k { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #b99a5e; margin-right: 8px; }
   .arw { color: #b99a5e; }
 
+  .listen { margin: 0 0 34px; }
+  .play, .listen-all {
+    display: inline-flex; align-items: center; gap: 11px;
+    padding: 12px 21px; border: 1px solid rgba(185,154,94,.42); border-radius: 2px;
+    background: rgba(185,154,94,.08); color: #f2ead9;
+    font: inherit; font-size: 15px; letter-spacing: .04em; cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .play:hover, .listen-all:hover { background: rgba(185,154,94,.2); border-color: #b99a5e; }
+  .play:focus-visible, .listen-all:focus-visible { outline: 2px solid #b99a5e; outline-offset: 3px; }
+  .play .ic, .listen-all .ic { font-size: 11px; line-height: 1; color: #b99a5e; }
+  .play.on { border-color: #b99a5e; background: rgba(185,154,94,.2); }
+  .play.on .ic { color: #f2ead9; }
+  .hero-listen { margin-top: 34px; }
+
+  .player {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 22px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(8,14,24,.94);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(185,154,94,.34);
+    box-shadow: 0 -18px 44px rgba(0,0,0,.5);
+  }
+  .player button {
+    border: 0; background: rgba(255,255,255,.06); color: #e8dcc4;
+    font-family: inherit; cursor: pointer; border-radius: 2px;
+    transition: background .18s, color .18s;
+  }
+  .player button:hover { background: rgba(185,154,94,.34); color: #fff; }
+  .player button:focus-visible { outline: 2px solid #b99a5e; outline-offset: 2px; }
+  .p-toggle {
+    flex: 0 0 auto; width: 46px; height: 46px; font-size: 15px; line-height: 1;
+    background: #b99a5e !important; color: #10192a !important;
+  }
+  .p-toggle:hover { background: #d3b273 !important; }
+  .p-meta { flex: 1 1 auto; min-width: 0; }
+  .p-num { font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: #b99a5e; }
+  .p-title { font-size: 15px; line-height: 1.3; color: #f2ead9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-bar {
+    position: relative; flex: 0 0 32%; height: 5px; min-width: 70px;
+    background: rgba(255,255,255,.16); border-radius: 3px; cursor: pointer;
+  }
+  .p-bar:focus-visible { outline: 2px solid #b99a5e; outline-offset: 6px; }
+  .p-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #b99a5e; border-radius: 3px; }
+  .p-bar:hover .p-fill { background: #d3b273; }
+  .p-time { flex: 0 0 auto; font-size: 12px; color: #9aa6bb; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+  .p-step, .p-skip { flex: 0 0 auto; height: 34px; padding: 0 10px; font-size: 12.5px; }
+  .p-skip { font-size: 17px; line-height: 1; }
+  body.has-player { padding-bottom: 78px; }
+
   .lb {
     position: fixed; inset: 0; z-index: 100;
     display: none; align-items: center; justify-content: center; padding: 28px;
@@ -133,6 +184,13 @@
     .btext { font-size: 17.5px; }
     .lb .lb-prev, .lb .lb-next { width: 40px; height: 56px; font-size: 22px; }
     .lb .lb-prev { left: 6px; } .lb .lb-next { right: 6px; }
+    .player { gap: 10px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)); }
+    .p-toggle { width: 42px; height: 42px; }
+    .p-title { font-size: 13.5px; }
+    .p-bar { flex: 1 1 auto; }
+    .p-time, .p-step { display: none; }
+    .p-skip { height: 30px; padding: 0 8px; }
+    body.has-player { padding-bottom: 66px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -143,6 +201,9 @@
     <div class="eyebrow">Проект «Вологда · 880»</div>
     <h1>Мост через века!</h1>
     <p>Город в стихах и голосах — тексты песен юбилейного альбома «Вологда 880»: от гимнографии середины XVII века до стихов наших современников.</p>
+    <div class="hero-listen">
+      <button class="listen-all" id="listen-all" type="button" aria-label="Слушать весь альбом с первой песни"><span class="ic">▶</span><span>Слушать весь альбом</span></button>
+    </div>
   </header>
 </div>
 
@@ -161,6 +222,9 @@
       <div class="num">01</div>
       <h2>Тропарь преподобному Герасиму Вологодскому</h2>
       <div class="sig">ГИМНОГРАФИЯ · СЕРЕДИНА XVII ВЕКА</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="0" aria-label="Слушать: Тропарь преподобному Герасиму Вологодскому"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Тропарь, глас 4</div>
         <div class="btext">Яко Бесплотным единонравен<br>и преподобным сообщник, преподобне Герасиме,<br>един на Вологду пришел еси,<br>прорицая ту быти граду великому<br>и в нем святей церкви воздвигнутися<br>и святителем водворитися.<br><i class="gap"></i><br>Темже и сподобился еси<br>близ того погребен быти<br>и по преставлении своем<br>многими чудесы исцелений просиял еси.<br><i class="gap"></i><br>Молися всегда о нас,<br>яко да обрящем от Бога милость.<br><i class="gap"></i><br>Молися всегда о нас,<br>яко да обрящем от Бога милость.</div>
@@ -178,6 +242,9 @@
       <div class="num">02</div>
       <h2>Что на славной реке Вологде, во Насоне было городе</h2>
       <div class="sig">НАРОДНАЯ ПЕСНЯ · ЗАПИСЬ 1840-Х</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="1" aria-label="Слушать: Что на славной реке Вологде, во Насоне было городе"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Что на славной реке Вологде,<br>Во Насоне было городе,<br>Где доселе, было, Грозный царь<br>Основать хотел престольный град.</div>
@@ -223,6 +290,9 @@
       <div class="num">03</div>
       <h2>Насон-град</h2>
       <div class="sig">ФЁДОР СОЛОГУБ · СТИХ 1888</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="2" aria-label="Слушать: Насон-град"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Ох ты, русский сон, уж и долог ты,<br>Уж и лют же ты, старый наш злодей.<br>Стали жители старой Вологды<br>Из Москвы к себе поджидать гостей...</div>
@@ -248,6 +318,9 @@
       <div class="num">04</div>
       <h2>Плач по городу</h2>
       <div class="sig">ПЛАЧ ПО ГОРОДУ · БЕЗ СЛОВ</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="3" aria-label="Слушать: Плач по городу"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Вокализ</div>
         <div class="btext">Стихов здесь не будет. После «Насон-града» — предсказания, что городу не устоять, — наступают не слова, а сами последствия. Голос без текста: горе, которого не высказать! Полторы-две минуты, редкий низкий гул, скрипка.<br><i class="gap"></i><br>А надвинулось вот что. В 1565 году Иван Грозный велел копать рвы, а 28 апреля 1566-го заложил в Вологде каменную крепость — Насон-город: пятьдесят шесть гектаров, три километра стен, башни выше колоколен. В 1571-м он уехал и больше в Вологду не вернулся; в камне осталась одна недостроенная стена.<br><i class="gap"></i><br>Дальше — голод 1569–1571 годов. Мор 1571-го, от которого в Устюге, по тогдашним записям, умерло до двенадцати тысяч человек. Разгром Новгорода в январе 1570-го. Сожжённая Девлет-Гиреем Москва 24 мая 1571-го.<br><i class="gap"></i><br>Проклятия в летописях нет. О кирпиче, упавшем царю на голову, впервые записали лишь в 1716 году, да и то с оговоркой «неции глаголют» — говорят, мол. Плач этот не о проклятии. Он о том, что было на самом деле.</div>
@@ -269,6 +342,9 @@
       <div class="num">05</div>
       <h2>Путешествие</h2>
       <div class="sig">МИХАИЛ МУРАВЬЁВ · 1770-е</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="4" aria-label="Слушать: Путешествие"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Прости, спокойный град, где дни мои младые<br>В сени семейственной вкушали сны златые.<br>Я твой меняю кров на пышный Петрополь,<br>Но память мне твою с собой унесть позволь.</div>
@@ -302,6 +378,9 @@
       <div class="num">06</div>
       <h2>Описание Вологды (сонет)</h2>
       <div class="sig">МИХАИЛ МУРАВЬЁВ · 1771</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="5" aria-label="Слушать: Описание Вологды (сонет)"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Хороших и худых собрание домов,<br>Дворян, купцов и слуг смешенье несобразно,<br>Велико множество церквей, попов, дьячков,<br>Строенья разного расположенья разно.</div>
@@ -335,6 +414,9 @@
       <div class="num">07</div>
       <h2>Эклога</h2>
       <div class="sig">МИХАИЛ МУРАВЬЁВ · 1771</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="6" aria-label="Слушать: Эклога"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Первый голос</div>
         <div class="btext">Пастушьи прения впервые воспеваю<br>И сельски божества со страхом призываю.<br>Помедли, Вологда, останови на час<br>Поток поспешных волн, чтобы свирельный глас<br>Раздался, по твоим носясь струям прозрачным,<br>И чтоб живущие по рощам нимфы злачным,<br>Собравшися толпой ко брегу твоему,<br>Умолкли с кротостью, когда свирель возьму.</div>
@@ -360,6 +442,9 @@
       <div class="num">08</div>
       <h2>Катитеся, стихи любезныя, по воле…</h2>
       <div class="sig">МИХАИЛ МУРАВЬЁВ · 1775</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="7" aria-label="Слушать: Катитеся, стихи любезныя, по воле…"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Катитеся, стихи любезныя, по воле,<br>Как в Вологде текли, теките в Петрополе,<br>Наполните собой вы хартию сию<br>И усладите тем прискорбну жизнь мою.</div>
@@ -385,6 +470,9 @@
       <div class="num">09</div>
       <h2>К Амине</h2>
       <div class="sig">НИКОЛАЙ ОСТОЛОПОВ · 1800-Е</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="8" aria-label="Слушать: К Амине"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Ах! сколь приятную картину<br>Теперь представить я могу!<br>Я вижу вдалеке Амину,<br>Сидящую на берегу,<br>Тогда как Шограш серебрится<br>Меланхолической луной,<br>И травка и цветок свежится<br>Душистой жизненной росой.</div>
@@ -410,6 +498,9 @@
       <div class="num">10</div>
       <h2>Беседа с прокурором</h2>
       <div class="sig">ВЯЗЕМСКИЙ И ОСТОЛОПОВ · 1812</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="9" aria-label="Слушать: Беседа с прокурором"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1, Вяземский</div>
         <div class="btext">Я в Вологду попал бог весть<br>Какой печальною судьбою.<br>Московский житель с ранних пор,<br>Как солнце мой увидел взор,<br>О Вологде, перед тобою<br>Я признаюсь, — не помышлял,<br>Ни в явь, ни между сновидений<br>О ней не думал, не гадал…</div>
@@ -439,6 +530,9 @@
       <div class="num">11</div>
       <h2>Воспоминание</h2>
       <div class="sig">ВАСИЛИЙ КРАСОВ · 1840</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="10" aria-label="Слушать: Воспоминание"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Не спрашивай, чего мне стало жаль,<br>Что грустию мне память омрачило:<br>Мой друг, тоска пройдет, как прежде проходила, —<br>Я вспомнил детских лет волнующую даль,<br>Несвязную, но сладостную повесть<br>Весенних дней моих, волшебный, светлый сон.<br>Мне стало жаль его! Давно исчез уж он...<br>Укором восстает тоскующая совесть...</div>
@@ -468,6 +562,9 @@
       <div class="num">12</div>
       <h2>Собору Вологодских святых</h2>
       <div class="sig">ГИМНОГРАФИЯ · ПРАЗДНИК С 1841</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="11" aria-label="Слушать: Собору Вологодских святых"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Тропарь, глас 8</div>
         <div class="btext">Яко светильницы всесветлии,<br>явистеся в пределех града Вологды,<br>преподобнии отцы наши, Вологодстии чудотворцы:<br>вы бо, крест Христов от юности своея на рамена вземше,<br>усердно Тому последовали есте,<br>чистотою Бгови приближившеся,<br>от Негоже и чудес дарованием обогатистеся:<br>темже и мы, с верою к вам притекающе, умильно глаголем:<br>отцы преподобнии, молите Христа Бога<br>спастися душам нашим.</div>
@@ -493,6 +590,9 @@
       <div class="num">13</div>
       <h2>Улица, улица</h2>
       <div class="sig">ВАСИЛИЙ СИРОТИН · 1863</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="12" aria-label="Слушать: Улица, улица"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Раз возвращаюсь домой я к себе,<br>Улица странною кажется мне.<br>Левая, правая где сторона?<br>Улица, улица, ты, брат, пьяна.</div>
@@ -538,6 +638,9 @@
       <div class="num">14</div>
       <h2>Свадебный причет невесты</h2>
       <div class="sig">НАРОДНЫЙ СВАДЕБНЫЙ ПРИЧЁТ · 1880-Е</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="13" aria-label="Слушать: Свадебный причет невесты"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Зачин</div>
         <div class="btext">Не дуйтесь, огни пиящие<br>Со муравного жарничка.<br>Не топись-ка, восковая свеча<br>Перед чудным Спасом-образом!</div>
@@ -567,6 +670,9 @@
       <div class="num">15</div>
       <h2>Город Вологда есть</h2>
       <div class="sig">НИКОЛАЙ СВЯТСКИЙ · 1890-Е</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="14" aria-label="Слушать: Город Вологда есть"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Город Вологда есть,<br>В котловине стоит;<br>Я не раз имел честь<br>В этом городе быть.</div>
@@ -612,6 +718,9 @@
       <div class="num">16</div>
       <h2>Молитва вологодского конвоя</h2>
       <div class="sig">ФОЛЬКЛОР · 1920-Е</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="15" aria-label="Слушать: Молитва вологодского конвоя"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Голос конвоя</div>
         <div class="btext">Вологодский конвой шуток не понимает.<br>Шаг влево — агитация.<br>Шаг вправо — провокация.<br>Прыжок вверх — побег.<br>Стреляю без предупреждения.</div>
@@ -645,6 +754,9 @@
       <div class="num">17</div>
       <h2>Голос в пустоте</h2>
       <div class="sig">ТЕКСТ ПРОЕКТА · РУБЕЖ, 1920-Е</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="16" aria-label="Слушать: Голос в пустоте"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Голос</div>
         <div class="btext">Пять веков...<br>От Герасима до первого стихотворения о Вологде — пятьсот лет.<br>Не потеряли — не было...<br>Писали в монастырях, считали годы, ставили храмы, а город в стихах не называли.<br>Первое, что мы нашли, — середина семнадцатого века...<br>А дальше пошло густо: семнадцатый, восемнадцатый, девятнадцатый.<br>И только двадцатый век молчит по другой причине...<br>Эти стихи есть.<br>Яшин написал «Вологду» в тридцать седьмом...<br>Орлов, Кустов, Дементьев, Викулов писали о городе.<br>Но закон говорит: семьдесят лет после смерти, а воевавшим — семьдесят четыре...<br>Яшин откроется в сорок третьем.<br>Орлов — в пятьдесят втором...<br>Викулов — в восьмидесятом.<br>Мы не поём их...<br>Мы называем имена и ждём.<br>Пока идут шаги.</div>
@@ -662,6 +774,9 @@
       <div class="num">18</div>
       <h2>Город Вологда — красивый</h2>
       <div class="sig">ЧАСТУШКИ · 1930-Е</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="17" aria-label="Слушать: Город Вологда — красивый"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Город Вологда красивый,<br>Красит Вологду вокзал.<br>Я ни с кем гулять не буду,<br>Строго милый наказал.</div>
@@ -691,6 +806,9 @@
       <div class="num">19</div>
       <h2>Вологодский ветер</h2>
       <div class="sig">АНДРЕЙ КОКОВ · 1994</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="18" aria-label="Слушать: Вологодский ветер"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Вологодский ветер — а он в основном<br>с северо-запада и несёт сырость, —<br>так вот, этот ветер как древний гном,<br>напяливший дождевик навырост.</div>
@@ -732,6 +850,9 @@
       <div class="num">20</div>
       <h2>В промокшей северной деревне</h2>
       <div class="sig">АНДРЕЙ КОКОВ · 1996</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="19" aria-label="Слушать: В промокшей северной деревне"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">В промокшей северной деревне<br>куда ни кинь — везде забор,<br>да архаичные деревья<br>мой ограничивают двор.</div>
@@ -765,6 +886,9 @@
       <div class="num">21</div>
       <h2>Родилась я в Вологде, городе спокойном…</h2>
       <div class="sig">АЛЕВТИНА КАМКОВА · 1999</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="20" aria-label="Слушать: Родилась я в Вологде, городе спокойном…"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Родилась я в Вологде, городе спокойном,<br>Где на каждой улице древние дома,<br>Где собор построен был итальянским зодчим,<br>Как в земле московской здание Кремля.</div>
@@ -818,6 +942,9 @@
       <div class="num">22</div>
       <h2>Про Вологду</h2>
       <div class="sig">ПАВЕЛ ТИМОФЕЕВ · 2010</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="21" aria-label="Слушать: Про Вологду"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Если от Москвы — на север,<br>С Петербурга — на восток,<br>То окажется, что все мы<br>Попадаем в городок.</div>
@@ -867,6 +994,9 @@
       <div class="num">23</div>
       <h2>Заказывайте экскурсии!</h2>
       <div class="sig">ПАВЕЛ ТИМОФЕЕВ · 2020</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="22" aria-label="Слушать: Заказывайте экскурсии!"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Приезжайте к нам, панове!<br>Ждём вас в центре, в Адголове!<br>Вам экскурсии готовы,<br>Встреча возле буквы «О».<br>Вам покажут близь и дали,<br>Вам расскажут, как жил Сталин,<br>Карамзин, Есенин, Ганин,<br>И Гаврилин, и Гаркалин,<br>И Кандинский жил и мало ли<br>Народу здесь прошло?</div>
@@ -892,6 +1022,9 @@
       <div class="num">24</div>
       <h2>Вологодские ритмы</h2>
       <div class="sig">ЛАРИСА ВЛАДЫКИНА · 2025</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="23" aria-label="Слушать: Вологодские ритмы"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Колокольным звоном разнесётся<br>Над спокойной, тихою рекой:<br>Лето обязательно вернётся, не прощается оно ещё с тобой...</div>
@@ -929,6 +1062,9 @@
       <div class="num">25</div>
       <h2>Нежность</h2>
       <div class="sig">ЮЛИЯ БЕЛЯКОВА · 2026</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="24" aria-label="Слушать: Нежность"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Я пройдусь по Вологде родной,<br>Налюбуюсь ею всей душой.<br>Здесь тенистые аллеи и старинный сквер,<br>В городской кофейне я возьму эклер.</div>
@@ -958,6 +1094,9 @@
       <div class="num">26</div>
       <h2>Навсегда</h2>
       <div class="sig">ОЛЕГ ИВАНОВ · 2026</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="25" aria-label="Слушать: Навсегда"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Гитара в руках — и вся жизнь на бегу:<br>Танцы, свадьбы, вокзалы, дым.<br>Я думал — играй, а любовь подождёт,<br>И она подождала. Его.</div>
@@ -1015,6 +1154,9 @@
       <div class="num">27</div>
       <h2>Там, где свет не гаснет</h2>
       <div class="sig">НАТАЛЬЯ СОРОКИНА · 2026</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="26" aria-label="Слушать: Там, где свет не гаснет"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Там, где небо ложится на крыши домов,<br>Где закат рисует золотом мягких тонов.<br>Не нужны слова — достаточно взгляда в окно,<br>Чтобы сердцу вдруг стало спокойно и тепло.</div>
@@ -1061,6 +1203,17 @@
     <img id="lb-img" alt="">
     <figcaption><span id="lb-cap"></span><span class="hint">← → листать · Esc закрыть</span></figcaption>
   </figure>
+</div>
+
+<div class="player" id="player">
+  <button class="p-toggle" id="p-toggle" type="button" aria-label="Воспроизвести">▶</button>
+  <div class="p-meta"><div class="p-num" id="p-num">01</div><div class="p-title" id="p-title">—</div></div>
+  <div class="p-bar" id="p-bar" role="slider" tabindex="0" aria-label="Перемотка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="p-fill" id="p-fill"></div></div>
+  <div class="p-time" id="p-time">0:00 / 0:00</div>
+  <button class="p-step" id="p-back" type="button" aria-label="Назад на 10 секунд">−10</button>
+  <button class="p-step" id="p-fwd" type="button" aria-label="Вперёд на 10 секунд">+10</button>
+  <button class="p-skip" id="p-prev" type="button" aria-label="Предыдущая песня">‹</button>
+  <button class="p-skip" id="p-next" type="button" aria-label="Следующая песня">›</button>
 </div>
 
 <script>
@@ -1131,6 +1284,147 @@
     else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
   });
+})();
+
+(function () {
+  var TRACKS = [{"num":"01","file":"audio/01.mp3","title":"Тропарь преподобному Герасиму Вологодскому"},{"num":"02","file":"audio/02.mp3","title":"Что на славной реке Вологде, во Насоне было городе"},{"num":"03","file":"audio/03.mp3","title":"Насон-град"},{"num":"04","file":"audio/04.mp3","title":"Плач по городу"},{"num":"05","file":"audio/05.mp3","title":"Путешествие"},{"num":"06","file":"audio/06.mp3","title":"Описание Вологды (сонет)"},{"num":"07","file":"audio/07.mp3","title":"Эклога"},{"num":"08","file":"audio/08.mp3","title":"Катитеся, стихи любезныя, по воле…"},{"num":"09","file":"audio/09.mp3","title":"К Амине"},{"num":"10","file":"audio/10.mp3","title":"Беседа с прокурором"},{"num":"11","file":"audio/11.mp3","title":"Воспоминание"},{"num":"12","file":"audio/12.mp3","title":"Собору Вологодских святых"},{"num":"13","file":"audio/13.mp3","title":"Улица, улица"},{"num":"14","file":"audio/14.mp3","title":"Свадебный причет невесты"},{"num":"15","file":"audio/15.mp3","title":"Город Вологда есть"},{"num":"16","file":"audio/16.mp3","title":"Молитва вологодского конвоя"},{"num":"17","file":"audio/17.mp3","title":"Голос в пустоте"},{"num":"18","file":"audio/18.mp3","title":"Город Вологда — красивый"},{"num":"19","file":"audio/19.mp3","title":"Вологодский ветер"},{"num":"20","file":"audio/20.mp3","title":"В промокшей северной деревне"},{"num":"21","file":"audio/21.mp3","title":"Родилась я в Вологде, городе спокойном…"},{"num":"22","file":"audio/22.mp3","title":"Про Вологду"},{"num":"23","file":"audio/23.mp3","title":"Заказывайте экскурсии!"},{"num":"24","file":"audio/24.mp3","title":"Вологодские ритмы"},{"num":"25","file":"audio/25.mp3","title":"Нежность"},{"num":"26","file":"audio/26.mp3","title":"Навсегда"},{"num":"27","file":"audio/27.mp3","title":"Там, где свет не гаснет"}];
+  var TITLE = "Мост через века! — Вологда 880";
+  var audio = new Audio();
+  var cur = 0;
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".play"));
+  var toggle = document.getElementById("p-toggle");
+  var pNum = document.getElementById("p-num");
+  var pTitle = document.getElementById("p-title");
+  var bar = document.getElementById("p-bar");
+  var fill = document.getElementById("p-fill");
+  var timeEl = document.getElementById("p-time");
+
+  audio.preload = "none";
+  document.body.classList.add("has-player");
+
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function paint() {
+    var t = TRACKS[cur];
+    var playing = !!audio.src && !audio.paused;
+    pNum.textContent = t.num;
+    pTitle.textContent = t.title;
+    toggle.textContent = playing ? "❚❚" : "▶";
+    toggle.setAttribute("aria-label", playing ? "Пауза" : "Воспроизвести");
+    btns.forEach(function (b) {
+      var on = playing && +b.getAttribute("data-i") === cur;
+      b.classList.toggle("on", on);
+      b.querySelector(".ic").textContent = on ? "❚❚" : "▶";
+      b.querySelector(".plabel").textContent = on ? "Пауза" : "Слушать";
+    });
+    document.title = playing ? t.num + " · " + t.title + " — Вологда 880" : TITLE;
+  }
+
+  function meta() {
+    if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
+    var t = TRACKS[cur];
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: t.title,
+        artist: "Проект «Вологда-880»",
+        album: "Вологда 880 · к 880-летию города",
+        artwork: [{ src: "img/" + t.num + ".jpg", sizes: "1024x1024", type: "image/jpeg" }]
+      });
+    } catch (e) {}
+  }
+
+  function load(i) {
+    cur = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    audio.src = TRACKS[cur].file;
+    fill.style.width = "0%";
+    bar.setAttribute("aria-valuenow", "0");
+    timeEl.textContent = "0:00 / 0:00";
+    meta();
+    paint();
+  }
+
+  function play(i) {
+    if (i !== undefined && i !== cur) load(i);
+    else if (!audio.src) load(cur);
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { paint(); });
+  }
+
+  function togglePlay() {
+    if (!audio.src) { play(cur); return; }
+    if (audio.paused) play(); else audio.pause();
+  }
+
+  function seekBy(d) {
+    if (!audio.duration) return;
+    audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + d));
+  }
+
+  audio.addEventListener("play", paint);
+  audio.addEventListener("pause", paint);
+  audio.addEventListener("ended", function () { play(cur + 1); });
+  audio.addEventListener("loadedmetadata", function () {
+    timeEl.textContent = "0:00 / " + fmt(audio.duration);
+  });
+  audio.addEventListener("timeupdate", function () {
+    var d = audio.duration || 0;
+    var r = d ? audio.currentTime / d : 0;
+    fill.style.width = (r * 100).toFixed(2) + "%";
+    bar.setAttribute("aria-valuenow", Math.round(r * 100));
+    timeEl.textContent = fmt(audio.currentTime) + " / " + fmt(d);
+  });
+
+  toggle.addEventListener("click", togglePlay);
+  document.getElementById("p-next").addEventListener("click", function () { play(cur + 1); });
+  document.getElementById("p-prev").addEventListener("click", function () {
+    if (audio.currentTime > 4) { audio.currentTime = 0; return; }
+    play(cur - 1);
+  });
+  document.getElementById("p-back").addEventListener("click", function () { seekBy(-10); });
+  document.getElementById("p-fwd").addEventListener("click", function () { seekBy(10); });
+
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var i = +b.getAttribute("data-i");
+      if (i === cur && audio.src && !audio.paused) { audio.pause(); return; }
+      play(i);
+    });
+  });
+
+  var listenAll = document.getElementById("listen-all");
+  if (listenAll) listenAll.addEventListener("click", function () { play(0); });
+
+  function seekAt(clientX) {
+    var r = bar.getBoundingClientRect();
+    if (!r.width || !audio.duration) return;
+    var ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    audio.currentTime = ratio * audio.duration;
+  }
+  bar.addEventListener("click", function (e) { seekAt(e.clientX); });
+  bar.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); seekBy(5); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); seekBy(-5); }
+  });
+
+  if ("mediaSession" in navigator) {
+    var handlers = {
+      play: function () { play(); },
+      pause: function () { audio.pause(); },
+      nexttrack: function () { play(cur + 1); },
+      previoustrack: function () { play(cur - 1); },
+      seekbackward: function () { seekBy(-10); },
+      seekforward: function () { seekBy(10); }
+    };
+    Object.keys(handlers).forEach(function (k) {
+      try { navigator.mediaSession.setActionHandler(k, handlers[k]); } catch (e) {}
+    });
+  }
+
+  load(0);
 })();
 </script>
 </body>
