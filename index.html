@@ -1385,6 +1385,9 @@
   var TRACKS = [{"num":"01","file":"audio/01.mp3","title":"Тропарь преподобному Герасиму Вологодскому"},{"num":"02","file":"audio/02.mp3","title":"Во Насоне было городе"},{"num":"03","file":"audio/03.mp3","title":"Насон-град"},{"num":"04","file":"audio/04.mp3","title":"Плач по городу"},{"num":"05","file":"audio/05.mp3","title":"Путешествие"},{"num":"06","file":"audio/06.mp3","title":"Описание Вологды (сонет)"},{"num":"07","file":"audio/07.mp3","title":"Эклога"},{"num":"08","file":"audio/08.mp3","title":"Катитеся, стихи любезныя, по воле…"},{"num":"09","file":"audio/09.mp3","title":"К Амине"},{"num":"10","file":"audio/10.mp3","title":"Беседа с прокурором"},{"num":"11","file":"audio/11.mp3","title":"Воспоминание"},{"num":"12","file":"audio/12.mp3","title":"Собору Вологодских святых"},{"num":"13","file":"audio/13.mp3","title":"Улица, улица"},{"num":"14","file":"audio/14.mp3","title":"Свадебный причет невесты"},{"num":"15","file":"audio/15.mp3","title":"Город Вологда есть"},{"num":"16","file":"audio/16.mp3","title":"Молитва вологодского конвоя"},{"num":"17","file":"audio/17.mp3","title":"Голос в пустоте"},{"num":"18","file":"audio/18.mp3","title":"Город Вологда — красивый"},{"num":"19","file":"audio/19.mp3","title":"Вологодский ветер"},{"num":"20","file":"audio/20.mp3","title":"В промокшей северной деревне"},{"num":"21","file":"audio/21.mp3","title":"Родилась я в Вологде, городе спокойном…"},{"num":"22","file":"audio/22.mp3","title":"Про Вологду"},{"num":"23","file":"audio/23.mp3","title":"Заказывайте экскурсии!"},{"num":"24","file":"audio/24.mp3","title":"Вологодские ритмы"},{"num":"25","file":"audio/25.mp3","title":"Нежность"},{"num":"26","file":"audio/26.mp3","title":"Навсегда"},{"num":"27","file":"audio/27.mp3","title":"Там, где свет не гаснет"},{"num":"28","file":"audio/28.mp3","title":"Письмо Вологде"},{"num":"29","file":"audio/29.mp3","title":"Северный звон"}];
   var TITLE = "Мост через века! — Вологда 880";
   var audio = new Audio();
+  var warmer = new Audio();
+  warmer.preload = "metadata";
+  var warmed = -1;
   var cur = 0;
   var btns = Array.prototype.slice.call(document.querySelectorAll(".play"));
   var toggle = document.getElementById("p-toggle");
@@ -1482,7 +1485,17 @@
   document.getElementById("p-back").addEventListener("click", function () { seekBy(-10); });
   document.getElementById("p-fwd").addEventListener("click", function () { seekBy(10); });
 
+  function warm(i) {
+    i = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    if (i === warmed) return;
+    warmed = i;
+    warmer.src = TRACKS[i].file;
+  }
+
   btns.forEach(function (b) {
+    b.addEventListener("pointerenter", function () { warm(+b.getAttribute("data-i")); });
+    b.addEventListener("touchstart", function () { warm(+b.getAttribute("data-i")); }, { passive: true });
+    b.addEventListener("focus", function () { warm(+b.getAttribute("data-i")); });
     b.addEventListener("click", function () {
       var i = +b.getAttribute("data-i");
       if (i === cur && audio.src && !audio.paused) { audio.pause(); return; }
