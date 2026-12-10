@@ -175,15 +175,14 @@
   .p-bar:hover .p-fill { background: #d3b273; }
   .p-time { flex: 0 0 auto; font-size: 12px; color: #9aa6bb; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
   .p-dl {
-    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
-    height: 34px; padding: 0 11px; border-radius: 2px;
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    height: 34px; min-width: 38px; padding: 0 10px; border-radius: 2px;
     background: rgba(255,255,255,.06); color: #e8dcc4; text-decoration: none;
-    font-size: 12.5px; letter-spacing: .06em;
     transition: background .18s, color .18s;
   }
   .p-dl:hover { background: rgba(185,154,94,.34); color: #fff; }
   .p-dl:focus-visible { outline: 2px solid #b99a5e; outline-offset: 2px; }
-  .p-dl .arw-d { color: #b99a5e; font-size: 14px; line-height: 1; }
+  .p-dl .arw-d { color: #b99a5e; font-size: 17px; line-height: 1; }
   .p-step, .p-skip { flex: 0 0 auto; height: 34px; padding: 0 10px; font-size: 12.5px; }
   .p-skip { font-size: 17px; line-height: 1; }
   body.has-player { padding-bottom: 78px; }
@@ -241,8 +240,7 @@
     .p-bar { flex: 1 1 auto; }
     .p-time, .p-step { display: none; }
     .p-skip { height: 30px; padding: 0 8px; }
-    .p-dl { height: 30px; padding: 0 9px; font-size: 12px; }
-    .p-dl .dl-text { display: none; }
+    .p-dl { height: 30px; min-width: 34px; padding: 0 8px; }
     body.has-player { padding-bottom: 66px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -1342,7 +1340,7 @@
   <div class="p-meta"><div class="p-num" id="p-num">01</div><div class="p-title" id="p-title">—</div></div>
   <div class="p-bar" id="p-bar" role="slider" tabindex="0" aria-label="Перемотка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="p-fill" id="p-fill"></div></div>
   <div class="p-time" id="p-time">0:00 / 0:00</div>
-  <a class="p-dl" id="p-dl" href="#" download aria-label="Скачать mp3 текущей песни"><span class="arw-d">↓</span><span class="dl-text">mp3</span></a>
+  <a class="p-dl" id="p-dl" href="#" download aria-label="Скачать mp3 текущей песни"><span class="arw-d">↓</span></a>
   <button class="p-step" id="p-back" type="button" aria-label="Назад на 10 секунд">−10</button>
   <button class="p-step" id="p-fwd" type="button" aria-label="Вперёд на 10 секунд">+10</button>
   <button class="p-skip" id="p-prev" type="button" aria-label="Предыдущая песня">‹</button>
