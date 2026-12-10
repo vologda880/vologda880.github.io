@@ -57,6 +57,28 @@
   .index a:hover { background: rgba(185,154,94,.16); color: #fff; }
   .index a.on { background: #b99a5e; border-color: #b99a5e; color: #10192a; }
 
+  .idx-row { display: flex; align-items: center; gap: 14px; padding-bottom: 0; }
+  .index-bar .wrap { padding-bottom: 0; }
+  .idx-toggle {
+    display: none; flex: 0 0 auto; align-items: center; gap: 9px;
+    padding: 6px 14px; border: 1px solid rgba(185,154,94,.34); border-radius: 2px;
+    background: rgba(185,154,94,.1); color: #cbbd9c;
+    font: inherit; font-size: 12.5px; letter-spacing: .08em; cursor: pointer;
+    transition: background .18s, border-color .18s, color .18s;
+  }
+  .idx-toggle::after { content: "▾"; font-size: 10px; color: #b99a5e; transition: transform .18s; }
+  .idx-toggle:hover { background: rgba(185,154,94,.2); border-color: #b99a5e; color: #fff; }
+  .idx-toggle:focus-visible { outline: 2px solid #b99a5e; outline-offset: 2px; }
+  .index-bar.collapsed .index { display: none; }
+  .index-bar.collapsed .idx-toggle { display: inline-flex; }
+  .index-bar.open .idx-toggle::after { transform: rotate(180deg); }
+  .index-bar.open .index {
+    display: flex; flex-wrap: wrap; align-content: flex-start;
+    max-height: 46vh; overflow-y: auto; padding: 4px 0 2px;
+  }
+  .index-bar.open .idx-row { flex-wrap: wrap; }
+  .index-bar.open { position: sticky; }
+
   section.song {
     display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 60px;
     padding: 76px 0; border-top: 1px solid rgba(255,255,255,.065);
@@ -152,6 +174,16 @@
   .p-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #b99a5e; border-radius: 3px; }
   .p-bar:hover .p-fill { background: #d3b273; }
   .p-time { flex: 0 0 auto; font-size: 12px; color: #9aa6bb; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+  .p-dl {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+    height: 34px; padding: 0 11px; border-radius: 2px;
+    background: rgba(255,255,255,.06); color: #e8dcc4; text-decoration: none;
+    font-size: 12.5px; letter-spacing: .06em;
+    transition: background .18s, color .18s;
+  }
+  .p-dl:hover { background: rgba(185,154,94,.34); color: #fff; }
+  .p-dl:focus-visible { outline: 2px solid #b99a5e; outline-offset: 2px; }
+  .p-dl .arw-d { color: #b99a5e; font-size: 14px; line-height: 1; }
   .p-step, .p-skip { flex: 0 0 auto; height: 34px; padding: 0 10px; font-size: 12.5px; }
   .p-skip { font-size: 17px; line-height: 1; }
   body.has-player { padding-bottom: 78px; }
@@ -209,6 +241,8 @@
     .p-bar { flex: 1 1 auto; }
     .p-time, .p-step { display: none; }
     .p-skip { height: 30px; padding: 0 8px; }
+    .p-dl { height: 30px; padding: 0 9px; font-size: 12px; }
+    .p-dl .dl-text { display: none; }
     body.has-player { padding-bottom: 66px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -228,8 +262,11 @@
   </header>
 </div>
 
-<div class="index-bar">
-  <div class="wrap"><nav class="index"><a href="#s-01" data-for="s-01">01</a><a href="#s-02" data-for="s-02">02</a><a href="#s-03" data-for="s-03">03</a><a href="#s-04" data-for="s-04">04</a><a href="#s-05" data-for="s-05">05</a><a href="#s-06" data-for="s-06">06</a><a href="#s-07" data-for="s-07">07</a><a href="#s-08" data-for="s-08">08</a><a href="#s-09" data-for="s-09">09</a><a href="#s-10" data-for="s-10">10</a><a href="#s-11" data-for="s-11">11</a><a href="#s-12" data-for="s-12">12</a><a href="#s-13" data-for="s-13">13</a><a href="#s-14" data-for="s-14">14</a><a href="#s-15" data-for="s-15">15</a><a href="#s-16" data-for="s-16">16</a><a href="#s-17" data-for="s-17">17</a><a href="#s-18" data-for="s-18">18</a><a href="#s-19" data-for="s-19">19</a><a href="#s-20" data-for="s-20">20</a><a href="#s-21" data-for="s-21">21</a><a href="#s-22" data-for="s-22">22</a><a href="#s-23" data-for="s-23">23</a><a href="#s-24" data-for="s-24">24</a><a href="#s-25" data-for="s-25">25</a><a href="#s-26" data-for="s-26">26</a><a href="#s-27" data-for="s-27">27</a><a href="#s-28" data-for="s-28">28</a><a href="#s-29" data-for="s-29">29</a></nav></div>
+<div class="index-bar" id="index-bar">
+  <div class="wrap idx-row">
+    <button class="idx-toggle" id="idx-toggle" type="button" aria-expanded="false" aria-controls="idx-nav">Содержание</button>
+    <nav class="index" id="idx-nav" aria-label="Содержание альбома"><a href="#s-01" data-for="s-01">01</a><a href="#s-02" data-for="s-02">02</a><a href="#s-03" data-for="s-03">03</a><a href="#s-04" data-for="s-04">04</a><a href="#s-05" data-for="s-05">05</a><a href="#s-06" data-for="s-06">06</a><a href="#s-07" data-for="s-07">07</a><a href="#s-08" data-for="s-08">08</a><a href="#s-09" data-for="s-09">09</a><a href="#s-10" data-for="s-10">10</a><a href="#s-11" data-for="s-11">11</a><a href="#s-12" data-for="s-12">12</a><a href="#s-13" data-for="s-13">13</a><a href="#s-14" data-for="s-14">14</a><a href="#s-15" data-for="s-15">15</a><a href="#s-16" data-for="s-16">16</a><a href="#s-17" data-for="s-17">17</a><a href="#s-18" data-for="s-18">18</a><a href="#s-19" data-for="s-19">19</a><a href="#s-20" data-for="s-20">20</a><a href="#s-21" data-for="s-21">21</a><a href="#s-22" data-for="s-22">22</a><a href="#s-23" data-for="s-23">23</a><a href="#s-24" data-for="s-24">24</a><a href="#s-25" data-for="s-25">25</a><a href="#s-26" data-for="s-26">26</a><a href="#s-27" data-for="s-27">27</a><a href="#s-28" data-for="s-28">28</a><a href="#s-29" data-for="s-29">29</a></nav>
+  </div>
 </div>
 
 <div class="wrap">
@@ -446,21 +483,21 @@
         <div class="blabel">Дуэт</div>
         <div class="btext">А ты, любитель рощ, владелец сих лугов,<br>Начальник и краса окрестных пастухов,<br>Будь юности моей советником и другом.<br>Ты музам жертвуешь и мудрости досугом.</div>
       </div>
-      <div class="nav-next"><a class="next" href="#s-08"><span class="next-k">дальше</span> 08 · Катитеся, стихи любезныя, по воле… <span class="arw">→</span></a></div>
+      <div class="nav-next"><a class="next" href="#s-08"><span class="next-k">дальше</span> 08 ·  <span class="arw">→</span></a></div>
     </div>
   </section>
   <section class="song" id="s-08">
     <div class="cover">
-      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Катитеся, стихи любезныя, по воле…">
-        <img src="img/08.jpg" data-cap="08 · Катитеся, стихи любезныя, по воле…" alt="Катитеся, стихи любезныя, по воле… — обложка" loading="lazy">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: ">
+        <img src="img/08.jpg" data-cap="08 · " alt=" — обложка" loading="lazy">
       </button>
     </div>
     <div class="body">
       <div class="num">08</div>
-      <h2>Катитеся, стихи любезныя, по воле…</h2>
+      <h2></h2>
       <div class="sig">МИХАИЛ МУРАВЬЁВ · 1775</div>
       <div class="listen">
-        <button class="play" type="button" data-i="7" aria-label="Слушать: Катитеся, стихи любезныя, по воле…"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+        <button class="play" type="button" data-i="7" aria-label="Слушать: "><span class="ic">▶</span><span class="plabel">Слушать</span></button>
       </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
@@ -1305,6 +1342,7 @@
   <div class="p-meta"><div class="p-num" id="p-num">01</div><div class="p-title" id="p-title">—</div></div>
   <div class="p-bar" id="p-bar" role="slider" tabindex="0" aria-label="Перемотка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="p-fill" id="p-fill"></div></div>
   <div class="p-time" id="p-time">0:00 / 0:00</div>
+  <a class="p-dl" id="p-dl" href="#" download aria-label="Скачать mp3 текущей песни"><span class="arw-d">↓</span><span class="dl-text">mp3</span></a>
   <button class="p-step" id="p-back" type="button" aria-label="Назад на 10 секунд">−10</button>
   <button class="p-step" id="p-fwd" type="button" aria-label="Вперёд на 10 секунд">+10</button>
   <button class="p-skip" id="p-prev" type="button" aria-label="Предыдущая песня">‹</button>
@@ -1337,6 +1375,48 @@
 
   document.querySelectorAll("section.song").forEach(function (s) { obs.observe(s); });
   activate(links[0].getAttribute("data-for"));
+
+  var bar = document.getElementById("index-bar");
+  var toggle = document.getElementById("idx-toggle");
+  var sticky = false;
+  function setBar(open) {
+    bar.classList.toggle("open", open);
+    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function setSticky(v) {
+    if (v === sticky) return;
+    sticky = v;
+    suppressUntil = Date.now() + 350;
+    bar.classList.toggle("collapsed", v);
+    if (!v) setBar(false);
+  }
+  var lastY = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var suppressUntil = 0;
+  window.addEventListener("scroll", function () {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (Date.now() < suppressUntil) { lastY = y; return; }
+    var d = y - lastY;
+    if (y < 140) setSticky(false);
+    else if (d > 12) setSticky(true);
+    else if (d < -12) setSticky(false);
+    lastY = y;
+  }, { passive: true });
+  if (toggle) toggle.addEventListener("click", function () {
+    var open = !bar.classList.contains("open");
+    setBar(open);
+    if (open) {
+      var on = bar.querySelector(".index a.on");
+      if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
+    }
+  });
+  document.addEventListener("click", function (e) {
+    if (!bar.classList.contains("open")) return;
+    if (bar.contains(e.target)) return;
+    setBar(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && bar.classList.contains("open")) setBar(false);
+  });
 })();
 
 (function () {
@@ -1382,7 +1462,7 @@
 })();
 
 (function () {
-  var TRACKS = [{"num":"01","file":"audio/01.mp3","title":"Тропарь преподобному Герасиму Вологодскому"},{"num":"02","file":"audio/02.mp3","title":"Во Насоне было городе"},{"num":"03","file":"audio/03.mp3","title":"Насон-град"},{"num":"04","file":"audio/04.mp3","title":"Плач по городу"},{"num":"05","file":"audio/05.mp3","title":"Путешествие"},{"num":"06","file":"audio/06.mp3","title":"Описание Вологды (сонет)"},{"num":"07","file":"audio/07.mp3","title":"Эклога"},{"num":"08","file":"audio/08.mp3","title":"Катитеся, стихи любезныя, по воле…"},{"num":"09","file":"audio/09.mp3","title":"К Амине"},{"num":"10","file":"audio/10.mp3","title":"Беседа с прокурором"},{"num":"11","file":"audio/11.mp3","title":"Воспоминание"},{"num":"12","file":"audio/12.mp3","title":"Собору Вологодских святых"},{"num":"13","file":"audio/13.mp3","title":"Улица, улица"},{"num":"14","file":"audio/14.mp3","title":"Свадебный причет невесты"},{"num":"15","file":"audio/15.mp3","title":"Город Вологда есть"},{"num":"16","file":"audio/16.mp3","title":"Молитва вологодского конвоя"},{"num":"17","file":"audio/17.mp3","title":"Голос в пустоте"},{"num":"18","file":"audio/18.mp3","title":"Город Вологда — красивый"},{"num":"19","file":"audio/19.mp3","title":"Вологодский ветер"},{"num":"20","file":"audio/20.mp3","title":"В промокшей северной деревне"},{"num":"21","file":"audio/21.mp3","title":"Родилась я в Вологде, городе спокойном…"},{"num":"22","file":"audio/22.mp3","title":"Про Вологду"},{"num":"23","file":"audio/23.mp3","title":"Заказывайте экскурсии!"},{"num":"24","file":"audio/24.mp3","title":"Вологодские ритмы"},{"num":"25","file":"audio/25.mp3","title":"Нежность"},{"num":"26","file":"audio/26.mp3","title":"Навсегда"},{"num":"27","file":"audio/27.mp3","title":"Там, где свет не гаснет"},{"num":"28","file":"audio/28.mp3","title":"Письмо Вологде"},{"num":"29","file":"audio/29.mp3","title":"Северный звон"}];
+  var TRACKS = [{"num":"01","file":"audio/01.mp3","title":"Тропарь преподобному Герасиму Вологодскому"},{"num":"02","file":"audio/02.mp3","title":"Во Насоне было городе"},{"num":"03","file":"audio/03.mp3","title":"Насон-град"},{"num":"04","file":"audio/04.mp3","title":"Плач по городу"},{"num":"05","file":"audio/05.mp3","title":"Путешествие"},{"num":"06","file":"audio/06.mp3","title":"Описание Вологды (сонет)"},{"num":"07","file":"audio/07.mp3","title":"Эклога"},{"num":"08","file":"audio/08.mp3","title":""},{"num":"09","file":"audio/09.mp3","title":"К Амине"},{"num":"10","file":"audio/10.mp3","title":"Беседа с прокурором"},{"num":"11","file":"audio/11.mp3","title":"Воспоминание"},{"num":"12","file":"audio/12.mp3","title":"Собору Вологодских святых"},{"num":"13","file":"audio/13.mp3","title":"Улица, улица"},{"num":"14","file":"audio/14.mp3","title":"Свадебный причет невесты"},{"num":"15","file":"audio/15.mp3","title":"Город Вологда есть"},{"num":"16","file":"audio/16.mp3","title":"Молитва вологодского конвоя"},{"num":"17","file":"audio/17.mp3","title":"Голос в пустоте"},{"num":"18","file":"audio/18.mp3","title":"Город Вологда — красивый"},{"num":"19","file":"audio/19.mp3","title":"Вологодский ветер"},{"num":"20","file":"audio/20.mp3","title":"В промокшей северной деревне"},{"num":"21","file":"audio/21.mp3","title":"Родилась я в Вологде, городе спокойном…"},{"num":"22","file":"audio/22.mp3","title":"Про Вологду"},{"num":"23","file":"audio/23.mp3","title":"Заказывайте экскурсии!"},{"num":"24","file":"audio/24.mp3","title":"Вологодские ритмы"},{"num":"25","file":"audio/25.mp3","title":"Нежность"},{"num":"26","file":"audio/26.mp3","title":"Навсегда"},{"num":"27","file":"audio/27.mp3","title":"Там, где свет не гаснет"},{"num":"28","file":"audio/28.mp3","title":"Письмо Вологде"},{"num":"29","file":"audio/29.mp3","title":"Северный звон"}];
   var TITLE = "Мост через века! — Вологда 880";
   var audio = new Audio();
   var warmer = new Audio();
@@ -1396,6 +1476,9 @@
   var bar = document.getElementById("p-bar");
   var fill = document.getElementById("p-fill");
   var timeEl = document.getElementById("p-time");
+  var pDl = document.getElementById("p-dl");
+  var userScrolledAt = 0;
+  var lastAuto = -1;
 
   audio.preload = "none";
   document.body.classList.add("has-player");
@@ -1441,6 +1524,12 @@
     fill.style.width = "0%";
     bar.setAttribute("aria-valuenow", "0");
     timeEl.textContent = "0:00 / 0:00";
+    if (pDl) {
+      var t = TRACKS[cur];
+      pDl.href = t.file;
+      pDl.setAttribute("download", t.num + " - " + t.title.replace(/[\/:*?"<>|]/g, "").trim() + ".mp3");
+      pDl.setAttribute("aria-label", "Скачать mp3: " + t.title);
+    }
     meta();
     paint();
   }
@@ -1462,7 +1551,45 @@
     audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + d));
   }
 
-  audio.addEventListener("play", paint);
+  function scrollToCard(force) {
+    if (document.body.style.overflow === "hidden") return;
+    if (!force && Date.now() - userScrolledAt < 1600) return;
+    var sec = document.getElementById("s-" + TRACKS[cur].num);
+    if (!sec || !sec.scrollIntoView) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var before = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var target = Math.max(0, before + sec.getBoundingClientRect().top - 96);
+    var distinct = Math.abs(target - before);
+    if (reduce || distinct > 2500) {
+      try { window.scrollTo({ top: target, behavior: "instant" }); }
+      catch (e) { window.scrollTo(0, target); }
+    } else {
+      try {
+        sec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      } catch (e) {
+        sec.scrollIntoView();
+      }
+    }
+    window.setTimeout(function () {
+      var now = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (distinct > 4 && Math.abs(now - before) < 4) window.scrollTo(0, target);
+    }, 650);
+  }
+
+  function autoScroll() {
+    if (cur === lastAuto) return;
+    lastAuto = cur;
+    scrollToCard(false);
+  }
+
+  ["wheel", "touchmove"].forEach(function (ev) {
+    window.addEventListener(ev, function () { userScrolledAt = Date.now(); }, { passive: true });
+  });
+  window.addEventListener("keydown", function (e) {
+    if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) userScrolledAt = Date.now();
+  }, { passive: true });
+
+  audio.addEventListener("play", function () { paint(); autoScroll(); });
   audio.addEventListener("pause", paint);
   audio.addEventListener("ended", function () { play(cur + 1); });
   audio.addEventListener("loadedmetadata", function () {
