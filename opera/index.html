@@ -245,7 +245,13 @@
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-  .poster-badge { display: inline-block; margin-top: 10px; padding: 8px 16px; border: 1px solid rgba(185,154,94,.55); color: #b99a5e; font-size: 14px; letter-spacing: .34em; text-transform: uppercase; }
+  .opera-note { max-width: 760px; margin: 30px 0 0; padding: 24px 28px; border: 1px solid rgba(185,154,94,.36); border-left: 2px solid #b99a5e; background: linear-gradient(155deg, rgba(185,154,94,.12), rgba(185,154,94,.03)); }
+  .opera-note-k { font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase; color: #b99a5e; margin-bottom: 12px; }
+  .hero .opera-note p { font-size: 17px; line-height: 1.66; color: #e8dcc4; max-width: none; margin: 0; }
+  .opera-cover { display: block; }
+  .opera-cover img { width: 100%; height: auto; display: block; border-radius: 3px; box-shadow: 0 26px 64px rgba(0,0,0,.6); }
+  .opera-cover:focus-visible { outline: 2px solid #b99a5e; outline-offset: 3px; }
+  @media (max-width: 900px) { .opera-note { padding: 20px 20px; } }
 </style>
 </head>
 <body id="top">
@@ -253,16 +259,180 @@
   <header class="hero">
     <div class="eyebrow">Вологда · 880 · Опера</div>
     <h1>Опера</h1>
-    <p>Белоризцы — мини-опера. Премьера скоро.</p>
-    <span class="poster-badge">ИНТРИГА</span>
+    <div class="opera-note">
+      <div class="opera-note-k">Белоризцы · мини-опера в семи частях</div>
+      <p>Работа над альбомом идёт каждый день. Аудио появится только после того, как альбом будет готов полностью. А пока — первые четыре части: обложки и тексты. Следите за ходом работы.</p>
+    </div>
     <div class="hero-listen">
       <a class="listen-all" href="../index.html"><span class="ic">←</span><span>На главную</span></a>
+      <a class="listen-all" href="../suite/index.html"><span>Сюита</span></a>
+      <a class="listen-all" href="../modern/index.html"><span>Современность</span></a>
       <a class="listen-all" href="../gallery.html"><span class="ic">▤</span><span>Галерея «Цветная память»</span></a>
     </div>
   </header>
+</div>
+
+<div class="index-bar" id="index-bar">
+  <div class="wrap idx-row">
+    <nav class="index" aria-label="Части оперы"><a href="#opera-01">01</a><a href="#opera-02">02</a><a href="#opera-03">03</a><a href="#opera-04">04</a></nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="song" id="opera-01">
+    <div class="cover">
+      <a class="opera-cover" href="../img/opera/01cov.jpg" target="_blank" rel="noopener" aria-label="Открыть обложку в полном размере: Зимняя ночь">
+        <img src="../img/opera/01th.jpg" srcset="../img/opera/01th.jpg 512w, ../img/opera/01cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" alt="Зимняя ночь — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </a>
+    </div>
+    <div class="body">
+      <div class="num">Часть 01</div>
+      <h2>Зимняя ночь</h2>
+      <div class="sig">DJ МУЛЬТИ, Андрей Лощилов · текст и обложка</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Над Вологдой — зимняя ночь.<br>У стен затаилась несметная рать.<br>У города нет воевод и дружины —<br>Стенам уже не стоять.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Ни княжьих полков, ни воевод,<br>Ни звона тревожных колоколов.<br>У самых ворот только ветер шумит —<br>Как будто молитва без слов.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">В домах не зажгли огонька,<br>Не слышно ни песен, ни слёз.<br>Одна тишина у глухого окна<br>Да иней на ветвях берёз.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Бридж</div>
+        <div class="btext">И некому поднять набат,<br>И некому врага встречать.<br>Лишь снег ложится на стены,<br>Да ветер поёт в вышине.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">Ударил последний колокол в ночи —<br>И замер над городом звон.<br>И город затих. И застыл. И молчит.<br>И ждёт: что же будет с ним?</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#opera-02"><span class="next-k">дальше</span> 02 · Голос из скудельницы <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="opera-02">
+    <div class="cover">
+      <a class="opera-cover" href="../img/opera/02cov.jpg" target="_blank" rel="noopener" aria-label="Открыть обложку в полном размере: Голос из скудельницы">
+        <img src="../img/opera/02th.jpg" srcset="../img/opera/02th.jpg 512w, ../img/opera/02cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" alt="Голос из скудельницы — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </a>
+    </div>
+    <div class="body">
+      <div class="num">Часть 02</div>
+      <h2>Голос из скудельницы</h2>
+      <div class="sig">DJ МУЛЬТИ, Андрей Лощилов · текст и обложка</div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Нас не звали по имени,<br>Нас не вписали в поминанье.<br>Мы лежим за городской стеной —<br>Слышим, как дышит город ночной.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Над нами — ни креста, ни камня,<br>Ни свечи, ни последнего «прости».<br>Мы лежим, как немые корни,<br>Что весной не смогут прорасти.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Но мы слышим: над нами дышит<br>Город, сжатый чужим кольцом.<br>У него нет воеводы, нет дружины —<br>Только стены да снег за окном.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">Кто закроет проломы грудью?<br>Кто подставит плечо под бревно?<br>Тот, кого вы не звали по имени,<br>Тот, кого вы забыли давно.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Бридж (шёпот, медленнее)</div>
+        <div class="btext">Там, наверху, кто-то ещё дышит.<br>Там, наверху, кто-то ждёт нас.<br>Встань, — говорит мне тишина.<br>Встань, — говорит мне земля.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Хор (шёпот)</div>
+        <div class="btext">Встанем.<br>Встанем.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Финал</div>
+        <div class="btext">Нас не звали по имени —<br>Мы идём.<br>Нас не вписали в поминанье —<br>Мы идём.<br>Нас двое. На двоих — один голос.<br>И этот голос говорит:<br>«Мы идём».</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#opera-03"><span class="next-k">дальше</span> 03 · Трое видели <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="opera-03">
+    <div class="cover">
+      <a class="opera-cover" href="../img/opera/03cov.jpg" target="_blank" rel="noopener" aria-label="Открыть обложку в полном размере: Трое видели">
+        <img src="../img/opera/03th.jpg" srcset="../img/opera/03th.jpg 512w, ../img/opera/03cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" alt="Трое видели — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </a>
+    </div>
+    <div class="body">
+      <div class="num">Часть 03</div>
+      <h2>Трое видели</h2>
+      <div class="sig">DJ МУЛЬТИ, Андрей Лощилов · текст и обложка</div>
+      <div class="block">
+        <div class="blabel">Куплет 1 (Инок Евфимий)</div>
+        <div class="btext">Инок Евфимий в ночной тишине<br>Свечку зажёг у окна.<br>Видит — два мужа идут по стене,<br>Тихо несут бревно.<br>Старец Димитрий идёт впереди,<br>Хмурый как ночь и с седой бородой.<br>Двое в белом — позади,<br>Следом идут чередой.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2 (Черноризица)</div>
+        <div class="btext">В это же время, за плотной стеной,<br>В тесной келье у тёмных икон,<br>Черноризица видит — над всей землёй<br>Свет разгорается, как огонь.<br>Старец Димитрий идёт впереди,<br>Хмурый как ночь и с седой бородой.<br>Двое в белом — позади,<br>Следом идут чередой.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3 (Простец)</div>
+        <div class="btext">А третий — простец у Троицких ворот<br>Ночью услышал — и вышел вперёд.<br>Видит — по снегу, вдоль самых стен,<br>Двое в белом несут бревно.<br>Старец Димитрий идёт впереди,<br>Хмурый как ночь и с седой бородой.<br>Двое в белом — позади,<br>Следом идут чередой.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Бридж (Старец Димитрий, полушёпот)</div>
+        <div class="btext">Не бойтесь: город ещё живой.<br>Двое в белом идут стеной.<br>Город не мечом будет спасён —<br>А плечом, подставленным под бревно.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Детский хор (а капелла)</div>
+        <div class="btext">Свет над градом, свет над водой,<br>Двое в белом идут стеной.<br>Свет над градом, свет над водой,<br>Двое в белом идут стеной.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#opera-04"><span class="next-k">дальше</span> 04 · Бревно к стене <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="opera-04">
+    <div class="cover">
+      <a class="opera-cover" href="../img/opera/04cov.jpg" target="_blank" rel="noopener" aria-label="Открыть обложку в полном размере: Бревно к стене">
+        <img src="../img/opera/04th.jpg" srcset="../img/opera/04th.jpg 512w, ../img/opera/04cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" alt="Бревно к стене — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </a>
+    </div>
+    <div class="body">
+      <div class="num">Часть 04</div>
+      <h2>Бревно к стене</h2>
+      <div class="sig">DJ МУЛЬТИ, Андрей Лощилов · текст и обложка</div>
+      <div class="block">
+        <div class="blabel">Куплет 1 (Первый в белом)</div>
+        <div class="btext">Город не спит — город бьётся,<br>Рать у ворот наступает.<br>Камни летят в темноту,<br>Стрелы поют на лету.<br>Пламя гудит на стене,<br>Тени дрожат в огне.<br>Кто-то кричит со стены:<br>«Некому стену держать!»</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев (хор горожан)</div>
+        <div class="btext">Бревно — к стене,<br>Ещё бревно — к стене.<br>Четыре стены — как четыре ребра.<br>Стучит молот — сердце стучит.<br>Бревно — к стене,<br>Ещё бревно — к стене.<br>И стены дышат.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2 (Первый в белом)</div>
+        <div class="btext">Сверху кричат: «Назад!<br>Там — у пролома — смерть!»<br>Я не смотрю назад:<br>Мне бы бревно донесть.<br>Шаг — и ещё шаг,<br>Ветер — в лицо, как нож.<br>Первый в белом идёт —<br>Второй не отстаёт.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев (хор горожан)</div>
+        <div class="btext">Бревно — к стене,<br>Ещё бревно — к стене.<br>Четыре стены — как четыре ребра.<br>Стучит молот — сердце стучит.<br>Бревно — к стене,<br>Ещё бревно — к стене.<br>И стены дышат.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3 (Первый в белом)</div>
+        <div class="btext">Первый — к стене восточной,<br>Второй — к стене глухой,<br>Третий — к стене, где пламя,<br>Четвёртый — к стене, где бой.<br>Молот стучит — как сердце,<br>Сердце стучит — ровней.<br>Двое уходят в тень —<br>Только стена прочней.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Бридж (хор горожан)</div>
+        <div class="btext">Камни со стен —<br>Рать у ворот —<br>Двое в белом<br>Идут вперёд.<br>Камни со стен —<br>Рать у ворот —<br>Двое в белом<br>Идут вперёд.<br>Не мечом — плечом,<br>Не огнём — бревном.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Финал (хор горожан и Первый в белом)</div>
+        <div class="btext">Бревно — к стене,<br>Ещё бревно — к стене.<br>Четыре стены — как четыре ребра.<br>Бревно — к стене,<br>Ещё бревно — к стене.<br>И стены встали.<br>И стало светло.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#top"><span class="next-k">в начало</span> <span class="arw">↑</span></a></div>
+    </div>
+  </section>
   <footer>
+    Это находки проекта на текущее время. Надеемся, что впереди ещё много интересного!<br>
+    Материалы проекта можно использовать в некоммерческих целях со ссылкой на «Вологду 880», если не указано иное.<br>
+    Сайт использует Яндекс.Метрику для анализа посещаемости.<br>
     «Вологда 880» · к 880-летию города, 2027<br>
-    Автор проекта — Андрей Лощилов. Контакты: <a href="https://vk.ru/id11709567">ВКонтакте</a> · <a href="mailto:aoloshhilov@yandex.ru">Почта</a>
+    Автор проекта — Андрей Лощилов. Контакты: <a href="https://vk.ru/id11709567">ВКонтакте</a> · <a href="mailto:aoloshhilov@yandex.ru">Почта</a> · <a href="../gallery.html">Галерея «Цветная память»</a> · <a href="../index.html">На главную</a>
   </footer>
 </div>
 </body>
