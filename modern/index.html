@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114838003', 'ym');
+
+    ym(114838003, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114838003" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<title>Современность — Вологда 880</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../favicon-180.png">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #0a111d;
+    color: #f2ead9;
+    font-family: Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px 100px; }
+
+  header.hero { padding: 92px 0 54px; }
+  .eyebrow { font-size: 12px; letter-spacing: .42em; text-transform: uppercase; color: #b99a5e; margin-bottom: 26px; }
+  .hero h1 { font-size: clamp(38px, 6.4vw, 76px); line-height: 1.04; margin: 0 0 22px; font-weight: normal; letter-spacing: -.015em; }
+  .hero p { font-size: 18px; line-height: 1.66; color: #c1b49a; max-width: 620px; margin: 0; }
+
+  .index-bar {
+    position: sticky; top: 0; z-index: 20;
+    margin: 0 -28px; padding: 11px 28px;
+    background: rgba(10,17,29,.88);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(185,154,94,.26);
+    border-bottom: 1px solid rgba(185,154,94,.2);
+  }
+  .index { display: flex; flex-wrap: wrap; gap: 7px; }
+  .index::-webkit-scrollbar { display: none; }
+  .index a {
+    flex: 0 0 auto; padding: 5px 11px; text-decoration: none;
+    border: 1px solid rgba(185,154,94,.3); border-radius: 2px;
+    color: #cbbd9c; font-size: 12.5px; letter-spacing: .07em;
+    transition: background .18s, border-color .18s, color .18s;
+  }
+  .index a:hover { background: rgba(185,154,94,.16); color: #fff; }
+  .index a.on { background: #b99a5e; border-color: #b99a5e; color: #10192a; }
+
+  .idx-row { display: flex; align-items: center; gap: 14px; padding-bottom: 0; }
+  .index-bar .wrap { padding-bottom: 0; }
+  .idx-toggle {
+    display: none; flex: 0 0 auto; align-items: center; gap: 9px;
+    padding: 6px 14px; border: 1px solid rgba(185,154,94,.34); border-radius: 2px;
+    background: rgba(185,154,94,.1); color: #cbbd9c;
+    font: inherit; font-size: 12.5px; letter-spacing: .08em; cursor: pointer;
+    transition: background .18s, border-color .18s, color .18s;
+  }
+  .idx-toggle::after { content: "▾"; font-size: 10px; color: #b99a5e; transition: transform .18s; }
+  .idx-toggle:hover { background: rgba(185,154,94,.2); border-color: #b99a5e; color: #fff; }
+  .idx-toggle:focus-visible { outline: 2px solid #b99a5e; outline-offset: 2px; }
+  .index-bar.collapsed .index { display: none; }
+  .index-bar.collapsed .idx-toggle { display: inline-flex; }
+  .index-bar.open .idx-toggle::after { transform: rotate(180deg); }
+  .index-bar.open .index {
+    display: flex; flex-wrap: wrap; align-content: flex-start;
+    max-height: 46vh; overflow-y: auto; padding: 4px 0 2px;
+  }
+  .index-bar.open .idx-row { flex-wrap: wrap; }
+  .index-bar.open { position: sticky; }
+
+  section.song {
+    display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 60px;
+    padding: 76px 0; border-top: 1px solid rgba(255,255,255,.065);
+    scroll-margin-top: 112px;
+  }
+  section.song:first-of-type { border-top: none; }
+
+  .cover { position: sticky; top: 76px; align-self: start; }
+  .zoom {
+    display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none;
+    position: relative; cursor: zoom-in; font: inherit; color: inherit;
+  }
+  .zoom img { width: 100%; height: auto; display: block; border-radius: 3px; box-shadow: 0 26px 64px rgba(0,0,0,.6); }
+  .zoom::after {
+    content: "\2922"; position: absolute; right: 10px; bottom: 10px;
+    width: 32px; height: 32px; display: grid; place-items: center;
+    background: rgba(10,17,29,.7); color: #e8dcc4; border-radius: 2px;
+    font-size: 16px; line-height: 1; opacity: 0; transition: opacity .2s;
+  }
+  .zoom:hover::after, .zoom:focus-visible::after { opacity: 1; }
+  .zoom:focus-visible { outline: 2px solid #b99a5e; outline-offset: 3px; }
+
+  .num { font-size: 12px; letter-spacing: .36em; text-transform: uppercase; color: #b99a5e; margin-bottom: 14px; }
+  section.song h2 { font-size: clamp(26px, 3.2vw, 42px); line-height: 1.14; margin: 0 0 14px; font-weight: normal; }
+  .sig {
+    font-size: 11.5px; letter-spacing: .19em; text-transform: uppercase; color: #8d99ae;
+    margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid rgba(185,154,94,.2);
+  }
+
+  .block { margin-bottom: 32px; }
+  .blabel { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: #b99a5e; margin-bottom: 11px; }
+  .btext { font-size: 18.5px; line-height: 1.62; color: #ebe0ca; }
+  .btext:empty { display: none; }
+  .block.repeat .blabel { color: #d3b273; }
+  .gap { display: block; height: 15px; }
+
+  .nav-next { margin-top: 44px; }
+  .next {
+    display: block; text-decoration: none; color: #d8caa8;
+    border: 1px solid rgba(185,154,94,.26); border-left: 2px solid #b99a5e;
+    padding: 14px 18px; font-size: 15px; line-height: 1.45;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .next:hover { background: rgba(185,154,94,.1); color: #fff; border-color: #b99a5e; }
+  .next-k { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #b99a5e; margin-right: 8px; }
+  .arw { color: #b99a5e; }
+
+  .listen { margin: 0 0 34px; }
+  .play, .listen-all {
+    display: inline-flex; align-items: center; gap: 11px;
+    padding: 12px 21px; border: 1px solid rgba(185,154,94,.42); border-radius: 2px;
+    background: rgba(185,154,94,.08); color: #f2ead9;
+    font: inherit; font-size: 15px; letter-spacing: .04em; cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .play:hover, .listen-all:hover { background: rgba(185,154,94,.2); border-color: #b99a5e; }
+  .play:focus-visible, .listen-all:focus-visible { outline: 2px solid #b99a5e; outline-offset: 3px; }
+  .play .ic, .listen-all .ic { font-size: 11px; line-height: 1; color: #b99a5e; }
+  .play.on { border-color: #b99a5e; background: rgba(185,154,94,.2); }
+  .play.on .ic { color: #f2ead9; }
+  .hero-listen { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-listen a.listen-all { text-decoration: none; }
+
+  .player {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 22px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(8,14,24,.94);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(185,154,94,.34);
+    box-shadow: 0 -18px 44px rgba(0,0,0,.5);
+  }
+  .player button {
+    border: 0; background: rgba(255,255,255,.06); color: #e8dcc4;
+    font-family: inherit; cursor: pointer; border-radius: 2px;
+    transition: background .18s, color .18s;
+  }
+  .player button:hover { background: rgba(185,154,94,.34); color: #fff; }
+  .player button:focus-visible { outline: 2px solid #b99a5e; outline-offset: 2px; }
+  .p-toggle {
+    flex: 0 0 auto; width: 46px; height: 46px; font-size: 15px; line-height: 1;
+    background: #b99a5e !important; color: #10192a !important;
+  }
+  .p-toggle:hover { background: #d3b273 !important; }
+  .p-meta { flex: 1 1 auto; min-width: 0; }
+  .p-num { font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: #b99a5e; }
+  .p-title { font-size: 15px; line-height: 1.3; color: #f2ead9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-bar {
+    position: relative; flex: 0 0 32%; height: 5px; min-width: 70px;
+    background: rgba(255,255,255,.16); border-radius: 3px; cursor: pointer;
+  }
+  .p-bar:focus-visible { outline: 2px solid #b99a5e; outline-offset: 6px; }
+  .p-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #b99a5e; border-radius: 3px; }
+  .p-bar:hover .p-fill { background: #d3b273; }
+  .p-time { flex: 0 0 auto; font-size: 12px; color: #9aa6bb; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+  .p-dl {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    height: 34px; min-width: 38px; padding: 0 10px; border-radius: 2px;
+    background: rgba(255,255,255,.06); color: #e8dcc4; text-decoration: none;
+    transition: background .18s, color .18s;
+  }
+  .p-dl:hover { background: rgba(185,154,94,.34); color: #fff; }
+  .p-dl:focus-visible { outline: 2px solid #b99a5e; outline-offset: 2px; }
+  .p-dl .arw-d { color: #b99a5e; font-size: 17px; line-height: 1; }
+  .p-step, .p-skip { flex: 0 0 auto; height: 34px; padding: 0 10px; font-size: 12.5px; }
+  .p-skip { font-size: 17px; line-height: 1; }
+  body.has-player { padding-bottom: 78px; }
+
+  .lb {
+    position: fixed; inset: 0; z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 28px;
+    background: rgba(5,9,16,.96);
+  }
+  .lb.on { display: flex; }
+  .lb figure {
+    margin: 0; display: flex; flex-direction: column; align-items: center;
+    max-width: 100%; max-height: 100%; min-width: 0; min-height: 0;
+  }
+  .lb img {
+    max-width: 100%; max-height: 84vh; width: auto; height: auto; display: block;
+    box-shadow: 0 40px 120px rgba(0,0,0,.75); border-radius: 3px;
+  }
+  .lb figcaption {
+    margin-top: 16px; text-align: center; color: #cbbd9c;
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase; line-height: 1.7;
+    max-width: 100%; padding: 0 12px;
+  }
+  .lb figcaption .hint { display: block; color: #7a86a0; letter-spacing: .1em; margin-top: 6px; }
+  .lb button {
+    position: absolute; border: 0; background: rgba(255,255,255,.06); color: #e8dcc4;
+    cursor: pointer; border-radius: 2px; font-family: inherit; transition: background .2s, color .2s;
+  }
+  .lb button:hover { background: rgba(185,154,94,.35); color: #fff; }
+  .lb .lb-close { top: 18px; right: 18px; width: 44px; height: 44px; font-size: 26px; line-height: 1; }
+  .lb .lb-prev, .lb .lb-next { top: 50%; transform: translateY(-50%); width: 48px; height: 72px; font-size: 28px; line-height: 1; }
+  .lb .lb-prev { left: 16px; }
+  .lb .lb-next { right: 16px; }
+
+  footer {
+    margin-top: 70px; padding-top: 36px; border-top: 1px solid rgba(185,154,94,.26);
+    font-size: 13.5px; line-height: 1.75; color: #8d99ae;
+  }
+  footer a { color: #cbbd9c; text-decoration: none; border-bottom: 1px solid rgba(185,154,94,.4); }
+  footer a:hover { color: #fff; border-bottom-color: #b99a5e; }
+
+  @media (max-width: 900px) {
+    section.song { grid-template-columns: 1fr; gap: 28px; padding: 54px 0; }
+    .cover { position: static; max-width: 420px; }
+    .wrap { padding: 0 20px 70px; }
+    .index-bar { margin: 0 -20px; padding: 9px 20px; }
+    section.song { scroll-margin-top: 152px; }
+    header.hero { padding: 60px 0 38px; }
+    .btext { font-size: 17.5px; }
+    .lb .lb-prev, .lb .lb-next { width: 40px; height: 56px; font-size: 22px; }
+    .lb .lb-prev { left: 6px; } .lb .lb-next { right: 6px; }
+    .player { gap: 10px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)); }
+    .p-toggle { width: 42px; height: 42px; }
+    .p-title { font-size: 13.5px; }
+    .p-bar { flex: 1 1 auto; }
+    .p-time, .p-step { display: none; }
+    .p-skip { height: 30px; padding: 0 8px; }
+    .p-dl { height: 30px; min-width: 34px; padding: 0 8px; }
+    body.has-player { padding-bottom: 66px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Вологда · 880 · Современность</div>
+    <h1>Современность</h1>
+    <p>Авторское вступление и песни наших современников — от 1990-х до 2026 года. Пятнадцать треков второй части сборника.</p>
+    <div class="hero-listen">
+      <button class="listen-all" id="listen-all" type="button" aria-label="Слушать весь раздел с первой песни"><span class="ic">▶</span><span>Слушать весь раздел</span></button>
+      <a class="listen-all" href="../index.html"><span class="ic">←</span><span>На главную</span></a>
+      <a class="listen-all" href="../suite/index.html"><span>← Сюита</span></a>
+      <a class="listen-all" href="../gallery.html"><span class="ic">▤</span><span>Галерея «Цветная память»</span></a>
+      <a class="listen-all" href="../vologda-880-buklet.pdf" target="_blank" rel="noopener"><span>Буклет</span></a>
+    </div>
+  </header>
+</div>
+
+<div class="index-bar" id="index-bar">
+  <div class="wrap idx-row">
+    <button class="idx-toggle" id="idx-toggle" type="button" aria-expanded="false" aria-controls="idx-nav">Содержание</button>
+    <nav class="index" id="idx-nav" aria-label="Содержание раздела"><a href="#s-01" data-for="s-01">01</a><a href="#s-02" data-for="s-02">02</a><a href="#s-03" data-for="s-03">03</a><a href="#s-04" data-for="s-04">04</a><a href="#s-05" data-for="s-05">05</a><a href="#s-06" data-for="s-06">06</a><a href="#s-07" data-for="s-07">07</a><a href="#s-08" data-for="s-08">08</a><a href="#s-09" data-for="s-09">09</a><a href="#s-10" data-for="s-10">10</a><a href="#s-11" data-for="s-11">11</a><a href="#s-12" data-for="s-12">12</a><a href="#s-13" data-for="s-13">13</a><a href="#s-14" data-for="s-14">14</a><a href="#s-15" data-for="s-15">15</a></nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="song" id="s-01">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Авторское предисловие">
+        <img src="../img/modern/01th.jpg" srcset="../img/modern/01th.jpg 512w, ../img/modern/01cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/01cov.jpg" data-cap="01 · Авторское предисловие" alt="Авторское предисловие — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">01</div>
+      <h2>Авторское предисловие</h2>
+      <div class="sig">DJ МУЛЬТИ · 2026</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="0" aria-label="Слушать: Авторское предисловие"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Двести лет назад кто-то так же не спал,<br>Смотрел на реку и письмо начинал.<br>На вологодской набережной, в тишине<br>Кто-то шептал: «возвращайся ко мне».</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Мы идём по мосту — вдоль моста времена,<br>У кого-то война, у кого-то весна.<br>Мы всё те же: любим, ждём и прощаем —<br>Просто даты другие, мы их отмечаем.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">И кто-то всё так же стоит у перил.<br>Назойливый дождь — он весь город накрыл.<br>Он смотрит на воду и шепчет во тьме:<br>«Я всё ещё жду, возвращайся ко мне».</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев</div>
+        <div class="btext"></div>
+      </div>
+      <div class="block">
+        <div class="blabel">Бридж</div>
+        <div class="btext">Былое с настоящим — не два мира,<br>А одна мастерская, одна квартира.<br>Две части, как два берега реки:<br>Сюита веков и наши огни.</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев</div>
+        <div class="btext"></div>
+      </div>
+      <div class="block">
+        <div class="blabel">Финал</div>
+        <div class="btext">Мы их отмечаем.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">От авторов</div>
+        <div class="btext">Мы хотели рассказать о проекте лучше слов. Здесь две части: концепт-сюита и современность. Приятного прослушивания.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-02"><span class="next-k">дальше</span> 02 · Вологодский ветер <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-02">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Вологодский ветер">
+        <img src="../img/modern/02th.jpg" srcset="../img/modern/02th.jpg 512w, ../img/modern/02cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/02cov.jpg" data-cap="02 · Вологодский ветер" alt="Вологодский ветер — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">02</div>
+      <h2>Вологодский ветер</h2>
+      <div class="sig">АНДРЕЙ КОКОВ · 1994</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="1" aria-label="Слушать: Вологодский ветер"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Вологодский ветер — а он в основном<br>с северо-запада и несёт сырость, —<br>так вот, этот ветер как древний гном,<br>напяливший дождевик навырост.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Когда он стучит по раме дождём<br>и сдувает ворон с деревьев,<br>лучше дома сидеть вдвоём,<br>пониманием душу грея.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Ветер на родине создаёт настрой,<br>не ждущий милостей от погоды.<br>Может быть, это климат такой.<br>Может, мы люди такой породы...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Давление ветра сродни давлению<br>века плутония и прогресса.<br>Поэзия здешняя — словно течение<br>молодого вина из старого пресса.</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев</div>
+        <div class="btext"></div>
+      </div>
+      <div class="block">
+        <div class="blabel">Бридж</div>
+        <div class="btext">А можно подумать, что стихи — это сны,<br>выплывшие вечером из-под пробки<br>бутыли, спрятанной до весны<br>в глубине черепной коробки.</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев (почти шёпотом)</div>
+        <div class="btext"></div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-03"><span class="next-k">дальше</span> 03 · В промокшей северной деревне <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-03">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: В промокшей северной деревне">
+        <img src="../img/modern/03th.jpg" srcset="../img/modern/03th.jpg 512w, ../img/modern/03cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/03cov.jpg" data-cap="03 · В промокшей северной деревне" alt="В промокшей северной деревне — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">03</div>
+      <h2>В промокшей северной деревне</h2>
+      <div class="sig">АНДРЕЙ КОКОВ · 1996</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="2" aria-label="Слушать: В промокшей северной деревне"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">В промокшей северной деревне<br>куда ни кинь — везде забор,<br>да архаичные деревья<br>мой ограничивают двор.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">И снова — мысли, и не спится.<br>Погасло небо за рекой.<br>В окно боярышник стучится<br>колючей жилистой рукой.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Повремени ещё, помедли,<br>осенний ангел, редкий гость,<br>зайди в дождливый заповедник<br>и пригуби рябины гроздь.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Я выйду в ночь, развесив уши,<br>и слышу: шифером гремя<br>на крышу падают не груши,<br>а просто слёзы сентября.</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев</div>
+        <div class="btext"></div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-04"><span class="next-k">дальше</span> 04 · Родилась я в Вологде, городе спокойном… <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-04">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Родилась я в Вологде, городе спокойном…">
+        <img src="../img/modern/04th.jpg" srcset="../img/modern/04th.jpg 512w, ../img/modern/04cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/04cov.jpg" data-cap="04 · Родилась я в Вологде, городе спокойном…" alt="Родилась я в Вологде, городе спокойном… — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">04</div>
+      <h2>Родилась я в Вологде, городе спокойном…</h2>
+      <div class="sig">АЛЕВТИНА КАМКОВА · 1999</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="3" aria-label="Слушать: Родилась я в Вологде, городе спокойном…"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Родилась я в Вологде, городе спокойном,<br>Где на каждой улице древние дома,<br>Где собор построен был итальянским зодчим,<br>Как в земле московской здание Кремля.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Поднималась много раз я на колокольню,<br>И пейзаж открывшийся радовал мне глаз.<br>И дома старинные утопали в зелени,<br>Купола церквушек освещались враз.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Извивалась речка лентой голубою,<br>И баржа тянула бревна по реке.<br>В купальню залезали малыши гурьбою,<br>И виднелась пристань вдалеке.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">Вспоминаю я дом, где прошло мое детство:<br>Деревянный, большой, даже в два этажа.<br>Палисадник у дома, скамья у крылечка –<br>Это светлая, дальняя юность моя!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 5</div>
+        <div class="btext">Вот парадный подъезд, вот холодные сени,<br>Вот подъем на чердак, где сушилось белье.<br>Поднималась туда я, скрипели ступени,<br>Но дышалось и думалось там так легко!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 6</div>
+        <div class="btext">Помню вход со двора и дверной колокольчик,<br>Пять ступенек крыльца, деревянный забор<br>И ворота с засовом, проход сквозь калитку,<br>Любимый, желанный наш маленький двор.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 7</div>
+        <div class="btext">Собирались в нем в летнюю пору подростки,<br>Мальчишки, девчонки и вся детвора.<br>Скрипели качели, гиганты взлетали,<br>И в прятки играли, пока не кричали нам: «Дети, пора!»</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 8</div>
+        <div class="btext">Хоть есть приходилось порой не досыта,<br>И одежда от моды была далека,<br>Но бедное детство мной не забыто,<br>А жизнь мне казалась легка!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 9</div>
+        <div class="btext">Росла беззаботной, веселой, наивной,<br>Ведь младшим ребенком в семье я была,<br>И верила в дружбу, любовь, справедливость,<br>В красивую жизнь и благие дела.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 10</div>
+        <div class="btext">Минуло все в безвозвратное прошлое,<br>Уехать пришлось из родного гнезда,<br>Но снится ночами мне тихая, ясная,<br>Такая прекрасная Вологда! Да!</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-05"><span class="next-k">дальше</span> 05 · Про Вологду <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-05">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Про Вологду">
+        <img src="../img/modern/05th.jpg" srcset="../img/modern/05th.jpg 512w, ../img/modern/05cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/05cov.jpg" data-cap="05 · Про Вологду" alt="Про Вологду — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">05</div>
+      <h2>Про Вологду</h2>
+      <div class="sig">ПАВЕЛ ТИМОФЕЕВ · 2010</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="4" aria-label="Слушать: Про Вологду"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Если от Москвы — на север,<br>С Петербурга — на восток,<br>То окажется, что все мы<br>Попадаем в городок.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Он известен стал однажды<br>В тот же год, что и Москва.<br>Здесь есть кремль, с часами башня —<br>Золотая голова.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Вологда — эй-ей-ей!<br>Ввысь стремись, душа!<br>Вологда — богатей<br>Счастьем вологжан!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Разговор течёт нескорый,<br>«О» растянуто в словах.<br>Здесь морозные узоры<br>Заплетают в кружевах.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">Здесь проходит путь на север<br>К ДедМорозу, к бороде.<br>Ну а маслица вкуснее<br>Не найдёте вы нигде!</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев</div>
+        <div class="btext"></div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 5</div>
+        <div class="btext">А придётся поневоле<br>Ехать в дали лес валить —<br>То известного конвоя<br>Никогда вам не забыть!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 6</div>
+        <div class="btext">Этот славный русский город<br>Будет здравствовать всегда...<br>Ну а мы все скажем хором:<br>Это город — ВО-ЛОГ-ДА!</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев (финальный)</div>
+        <div class="btext"></div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-06"><span class="next-k">дальше</span> 06 · Заказывайте экскурсии! <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-06">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Заказывайте экскурсии!">
+        <img src="../img/modern/06th.jpg" srcset="../img/modern/06th.jpg 512w, ../img/modern/06cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/06cov.jpg" data-cap="06 · Заказывайте экскурсии!" alt="Заказывайте экскурсии! — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">06</div>
+      <h2>Заказывайте экскурсии!</h2>
+      <div class="sig">ПАВЕЛ ТИМОФЕЕВ · 2020</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="5" aria-label="Слушать: Заказывайте экскурсии!"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Приезжайте к нам, панове!<br>Ждём вас в центре, в Адголове!<br>Вам экскурсии готовы,<br>Встреча возле буквы «О».<br>Вам покажут близь и дали,<br>Вам расскажут, как жил Сталин,<br>Карамзин, Есенин, Ганин,<br>И Гаврилин, и Гаркалин,<br>И Кандинский жил и мало ли<br>Народу здесь прошло?</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Буква «О» здесь в каждом слове,<br>Здесь на «О» мычат коровы,<br>Гид, ретивый и толковый<br>Просто так не даст соврать!<br>Жизнь идёт здесь непростая,<br>Здесь течёт вода святая,<br>Незадорого до края<br>Можно литров пять набрать.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Пушкин здесь доволен бюстом,<br>Пёсик мочит столбик с плюсом,<br>Букву «О» пришлось приплюснуть,<br>Чтоб не путали с нулём.<br>Берега здесь стали вровень,<br>Турагенства наготове,<br>В нашем славном Адголове<br>Мы всегда кого-то ждём!</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-07"><span class="next-k">дальше</span> 07 · Вологодские ритмы <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-07">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Вологодские ритмы">
+        <img src="../img/modern/07th.jpg" srcset="../img/modern/07th.jpg 512w, ../img/modern/07cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/07cov.jpg" data-cap="07 · Вологодские ритмы" alt="Вологодские ритмы — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">07</div>
+      <h2>Вологодские ритмы</h2>
+      <div class="sig">ЛАРИСА ВЛАДЫКИНА · 2025</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="6" aria-label="Слушать: Вологодские ритмы"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Колокольным звоном разнесётся<br>Над спокойной, тихою рекой:<br>Лето обязательно вернётся, не прощается оно ещё с тобой...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">От кустов уже несёт прохладой,<br>И в ложбинках стелется туман.<br>Город мой рябиной красной пьяный,<br>Шелестит тихонечко бурьян...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Не скосили. Может быть, нарочно:<br>Там, в бурьяне, пели соловьи...<br>По весне, когда ты осторожно<br>Говорил со мною о любви...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">Город древний и провинциальный,<br>Чопорно зашторивает окна.<br>Слышно, как играют на баяне.<br>Или показалось? Вот, замолкло...</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 5</div>
+        <div class="btext">Ближе к центру – яркая подсветка.<br>Но не видно вроде ни души...<br>Хрустнула надломленная ветка<br>Словно гром раздавшийся в тиши.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 6</div>
+        <div class="btext">Город засыпает, завтра рано<br>Побежит по школам ребятня.<br>Спать пора. Пойду домой. Устала.<br>Здесь не хулиганьте без меня...</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-08"><span class="next-k">дальше</span> 08 · Нежность <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-08">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Нежность">
+        <img src="../img/modern/08th.jpg" srcset="../img/modern/08th.jpg 512w, ../img/modern/08cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/08cov.jpg" data-cap="08 · Нежность" alt="Нежность — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">08</div>
+      <h2>Нежность</h2>
+      <div class="sig">ЮЛИЯ БЕЛЯКОВА · 2026</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="7" aria-label="Слушать: Нежность"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Я пройдусь по Вологде родной,<br>Налюбуюсь ею всей душой.<br>Здесь тенистые аллеи и старинный сквер,<br>В городской кофейне я возьму эклер.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Пусть не знаю, что в афишах и кино —<br>Неважно это, право, всё равно.<br>Бегут года, сплетаясь в долгий след,<br>Пестрят киоски заголовками газет.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Я возвращаюсь в этот безмятежный дом,<br>Где с детства каждый уголок знаком,<br>Здесь тишина звучит, как добрый слог,<br>Укроюсь в нём от бурь и от тревог.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Ведь этот дом — мой тихий островок,<br>Мой тёплый свет среди чужих дорог.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-09"><span class="next-k">дальше</span> 09 · Навсегда <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-09">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Навсегда">
+        <img src="../img/modern/09th.jpg" srcset="../img/modern/09th.jpg 512w, ../img/modern/09cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/09cov.jpg" data-cap="09 · Навсегда" alt="Навсегда — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">09</div>
+      <h2>Навсегда</h2>
+      <div class="sig">ОЛЕГ ИВАНОВ · 2026</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="8" aria-label="Слушать: Навсегда"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Гитара в руках — и вся жизнь на бегу:<br>Танцы, свадьбы, вокзалы, дым.<br>Я думал — играй, а любовь подождёт,<br>И она подождала. Его.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Сентябрь, колхоз, политех, коридор,<br>Толпа первокурсников — шла.<br>А в параллельной группе — зелёный плащ.<br>Взгляд через толпу — и сердце замерло.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">А река всё текла мимо домика Петра,<br>Мимо кружевных окон, мимо старых дворов.<br>Я шёл за тобой, не считая шагов,<br>И думал, что это — на всю жизнь.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Лодка у моста, июль, тёплая вода,<br>Ты в купальнике — я пропал.<br>Нырнул — и вынырнул к слезам твоим:<br>Ты думала — утонул.<br>А я смеялся — и горел стыдом.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">— Зачем ты ходишь за мной, как тень?<br>— Потому что люблю!<br>Рванул через дорогу — визг тормозов,<br>Грузовик в сантиметре. А я — всё бегу.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">А река всё текла мимо домика Петра,<br>Мимо кружевных окон, мимо старых дворов.<br>Ты меня простила — а я не подошёл.<br>И думал, что это — навсегда.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 5</div>
+        <div class="btext">Концерт, софиты, ты под руку со мной,<br>Стукнулись зубами — рассмеялись оба.<br>А через два дня — сосед-блондин:<br>Светлый, спокойный, не я.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 6</div>
+        <div class="btext">Твоя свадьба. То самое «горько».<br>Я хохотал громче всех, как чёрт.<br>Ты плакала над моими стихами.<br>Я вышел и выпил — за нас.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Бридж</div>
+        <div class="btext">А потом — горячая точка, пустыня, тишина,<br>Опасно. Неважно — я был готов ко всему.<br>Держали только старики — не лезть на рожон.<br>Врал родителям про дожди в Германии,<br>Слушал ту же, что и они, сводку погоды —<br>И считал дни.<br>И там, где было почти всё равно,<br>Я берёг в сердце то лето и зелёный плащ.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 7</div>
+        <div class="btext">Вернулся — и вином глушил тишину,<br>Струной да чужими дворами.<br>Потом пришла та, что люблю до сих пор.<br>Я всё бежал. А надо было — беречь.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Финальный припев</div>
+        <div class="btext">А река всё течёт, всё мимо домика Петра,<br>Мимо кружева окон, мимо тихих дворов.<br>Я — дурак, я всё понимал, но молчал,<br>Прости меня, девушка в зелёном плаще.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-10"><span class="next-k">дальше</span> 10 · Там, где свет не гаснет <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-10">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Там, где свет не гаснет">
+        <img src="../img/modern/10th.jpg" srcset="../img/modern/10th.jpg 512w, ../img/modern/10cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/10cov.jpg" data-cap="10 · Там, где свет не гаснет" alt="Там, где свет не гаснет — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">10</div>
+      <h2>Там, где свет не гаснет</h2>
+      <div class="sig">НАТАЛЬЯ СОРОКИНА · 2026</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="9" aria-label="Слушать: Там, где свет не гаснет"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Там, где небо ложится на крыши домов,<br>Где закат рисует золотом мягких тонов.<br>Не нужны слова — достаточно взгляда в окно,<br>Чтобы сердцу вдруг стало спокойно и тепло.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Пусть бегут поезда, города и огни,<br>А у нас здесь — дыхание самой тишины.<br>И в этом дивном месте, где время не спешит,<br>Любовь становится честней — и сердце хранит.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Вологда… как тихий свет в груди,<br>Как обещание: счастья впереди.<br>Пусть мир кружится, шумит и зовёт,<br>Но здесь живёт то, что сердце бережёт.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Ветер шепчет листве, будто знает секрет,<br>Будто помнит все наши «когда-то» и «нет».<br>Но сегодня — только «да», только тёплый свет,<br>Только ты, и я, и этот миг — навек.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4</div>
+        <div class="btext">Даже если где-то вьюги поют,<br>Здесь — тихий дом, здесь — уютный приют.<br>Красный мост соединяет берега —<br>Так и судьба нас соединила навсегда.<br>Мы держим друг друга, не отпуская,<br>В этом маленьком, но таком большом рае.</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев</div>
+        <div class="btext"></div>
+      </div>
+      <div class="block">
+        <div class="blabel">Кода</div>
+        <div class="btext">Вологда…<br>Свет в окне…<br>Ты и я…<br>Навсегда…</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-11"><span class="next-k">дальше</span> 11 · Письмо Вологде <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-11">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Письмо Вологде">
+        <img src="../img/modern/11th.jpg" srcset="../img/modern/11th.jpg 512w, ../img/modern/11cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/11cov.jpg" data-cap="11 · Письмо Вологде" alt="Письмо Вологде — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">11</div>
+      <h2>Письмо Вологде</h2>
+      <div class="sig">ДАРЬЯ ГУТОРОВА · 2026</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="10" aria-label="Слушать: Письмо Вологде"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Город старый, город милый,<br>Я пишу тебе письмо,<br>Вспоминая всё, что было<br>В нашей Вологде со мной.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Здесь гуляли вместе с мамой,<br>Папа за руку водил,<br>А левее Драмтеатра<br>Жил хороший друг Вадим.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">За окошком расцветали<br>Яблонь белые цветы,<br>И весною украшали<br>Наши тихие дворы.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Шум твоих широких улиц<br>Не забыть мне никогда.<br>Помню тихий берег речки<br>И резные кружева…</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев</div>
+        <div class="btext"></div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-12"><span class="next-k">дальше</span> 12 · Северный звон <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-12">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Северный звон">
+        <img src="../img/modern/12th.jpg" srcset="../img/modern/12th.jpg 512w, ../img/modern/12cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/12cov.jpg" data-cap="12 · Северный звон" alt="Северный звон — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">12</div>
+      <h2>Северный звон</h2>
+      <div class="sig">АНДРЕЙ ЛОЩИЛОВ · 2026</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="11" aria-label="Слушать: Северный звон"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Я вышел к реке, где шумит листопад,<br>Где древний кремлёвский кирпичный фасад,<br>Тут Грозный царь строил форпост вековой,<br>И звон колокольный летел над водой.<br><i class="gap"></i><br>Резной палисад сторожит тишину,<br>Но город не спит — он встречает волну:<br>Здесь кружево улиц вплелось в монолит,<br>И сердце моё этот драйв сохранит.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Это Вологда — северный звон и огонь!<br>Я кладу на старинные камни ладонь.<br>От Софийской вершины до новых мостов<br>Этот ритм разрывает оковы веков!<br>Это мой рок-н-ролл, это сила земли,<br>Где ладьи сквозь туман к перекатам шли!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Здесь души поэтов как тайны Луны,<br>дома деревянные, а солнцем полны.<br>В лихих перепутьях торговых страстей<br>Мой город крепчал, становясь всё сильней.<br><i class="gap"></i><br>Шагаю по набережной напрямик,<br>Тут каждый булыжник — как старый дневник.<br>История дышит — и жжёт горячо,<br>Подставит мне город стальное плечо.</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев</div>
+        <div class="btext"></div>
+      </div>
+      <div class="block">
+        <div class="blabel">Бридж</div>
+        <div class="btext">Сквозь бури и ветры, сквозь мрак и огни,<br>Напомнит мне город старинные дни.<br>Это больше, чем память седых берегов,<br>Это город живых и свободных ветров!</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев</div>
+        <div class="btext"></div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-13"><span class="next-k">дальше</span> 13 · Угли под снегом <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-13">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Угли под снегом">
+        <img src="../img/modern/13th.jpg" srcset="../img/modern/13th.jpg 512w, ../img/modern/13cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/13cov.jpg" data-cap="13 · Угли под снегом" alt="Угли под снегом — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">13</div>
+      <h2>Угли под снегом</h2>
+      <div class="sig">АНДРЕЙ ЛОЩИЛОВ · 2026</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="12" aria-label="Слушать: Угли под снегом"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Спит город в снегу — всё нипочём,<br>Спит город в снегу — всё нипочём.<br>А во мне ещё угли… пусть догорят.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Фонари дрожат в тёмной воде,<br>Фонари дрожат в тёмной воде.<br>Ты оставила шарф на перилах моста.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Декабрь шепчет мне тихо: «Не жди, не зови»,<br>Декабрь шепчет мне тихо: «Не жди, не зови».<br>А сердце шепчет: «Всё равно позови».<br>Декабрь шепчет мне тихо: «Не жди, не зови».</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Снег ложится на старые мосты,<br>Снег ложится на старые мосты.<br>Всё, что было — лишь следы на снегу.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Аутро</div>
+        <div class="btext">Пусть Вологда спит до утра,<br>А я допью этот холод до дна…</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-14"><span class="next-k">дальше</span> 14 · Год сдаёт квартиру <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-14">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Год сдаёт квартиру">
+        <img src="../img/modern/14th.jpg" srcset="../img/modern/14th.jpg 512w, ../img/modern/14cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/14cov.jpg" data-cap="14 · Год сдаёт квартиру" alt="Год сдаёт квартиру — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">14</div>
+      <h2>Год сдаёт квартиру</h2>
+      <div class="sig">НАТАЛЬЯ СОРОКИНА · 2026</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="13" aria-label="Слушать: Год сдаёт квартиру"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Декабрь складывает чемоданы в коридоре,<br>Забирает с собой все наши разговоры.<br>На крючке — твой шарф, я его не трогаю:<br>Пусть висит — вдруг ты вспомнишь дорогу.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">По Орлова — толпа, на каток, к реке,<br>Смех и шаги по стылой мостовой.<br>В моих окнах — тишина, в моих тенях — пустота,<br>Я не выйду. Мне и тут никто не свой.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Предприпев</div>
+        <div class="btext">Пусть он съедет тихо, не хлопнув дверью,<br>Пусть он не возьмёт того, что мне дорого.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Я не скажу «прощай» — я скажу «спасибо»,<br>Я не буду врать — я скажу «пусть».<br>Год сдаёт квартиру — а я остаюсь,<br>И ветер зимы сметает всё, что было.<br>А город под окном стоит и смотрит,<br>Как кружево ляжет на новый лист.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Я вешаю гирлянду там, где был календарь,<br>Забиваю гвоздь туда, где был твой постер.<br>Это не новый адрес — это точка старта,<br>Это тот же дом — только я уже не та.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Бридж</div>
+        <div class="btext">Слышишь, как по трубам ходит January?<br>(не звучит по-русски)<br>Слышишь, как по трубам ходит новый гость?<br>Он несёт с собой ключи — не от твоей двери.<br>Он несёт их мне — и это первый честный жест.</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев</div>
+        <div class="btext"></div>
+      </div>
+      <div class="block">
+        <div class="blabel">Аутро</div>
+        <div class="btext">Пусть он съедет тихо...<br>Пусть он не хлопнет дверью...<br>А я включу свет.</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#s-15"><span class="next-k">дальше</span> 15 · Восемь-Восемь-Ноль! <span class="arw">→</span></a></div>
+    </div>
+  </section>
+  <section class="song" id="s-15">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Восемь-Восемь-Ноль!">
+        <img src="../img/modern/15th.jpg" srcset="../img/modern/15th.jpg 512w, ../img/modern/15cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/modern/15cov.jpg" data-cap="15 · Восемь-Восемь-Ноль!" alt="Восемь-Восемь-Ноль! — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
+    </div>
+    <div class="body">
+      <div class="num">15</div>
+      <h2>Восемь-Восемь-Ноль!</h2>
+      <div class="sig">DJ МУЛЬТИ · 2026</div>
+      <div class="listen">
+        <button class="play" type="button" data-i="14" aria-label="Слушать: Восемь-Восемь-Ноль!"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 1</div>
+        <div class="btext">Утро, кофе, пробка на мосту.<br>Город просыпается — и я с ним живу!<br>Солнце над рекой, часы бегут вперёд,<br>Вологда, давай — сегодня твой черёд!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Предприпев</div>
+        <div class="btext">Сколько было вёсен, сколько было зим,<br>Сколько раз встречали и теряли мы.<br>Стены помнят всех, кто здесь когда-то жил,<br>Мы сегодня этим дорожим!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев</div>
+        <div class="btext">Восемь-восемь-ноль — не цифра, а бит!<br>Город, который всё помнит, — и всё равно гудит!<br>Восемь-восемь-ноль — зажигай, не грусти,<br>У Вологды праздник — не пропусти!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2</div>
+        <div class="btext">Вечер, набережная вся в огнях,<br>Кто-то на мосту, кто-то просто так.<br>Город дышит ритмом прямо в проводах —<br>Самокаты, пары, смех из-за угла,<br>Улица сегодня до утра жива.</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Предприпев</div>
+        <div class="btext"></div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев</div>
+        <div class="btext"></div>
+      </div>
+      <div class="block">
+        <div class="blabel">Бридж</div>
+        <div class="btext">Почти девять веков — это не про возраст,<br>Это сколько раз мы собирались вместе.<br>Сколько раз встречали, сколько раз прощались —<br>И снова возвращались на это же место.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3</div>
+        <div class="btext">Сто лет назад здесь кто-то так же гулял,<br>Кто-то так же с моста до утра не слезал.<br>Поколения меняются — не беда:<br>Праздник в городе не кончится никогда.</div>
+      </div>
+      <div class="block repeat">
+        <div class="blabel">Припев, 3 раза</div>
+        <div class="btext"></div>
+      </div>
+      <div class="block">
+        <div class="blabel">Финал</div>
+        <div class="btext">Восемь-восемь-ноль... танцуй!</div>
+      </div>
+      <div class="nav-next"><a class="next" href="#top"><span class="next-k">в начало</span> <span class="arw">↑</span></a></div>
+    </div>
+  </section>
+  <footer>
+    Это находки проекта на текущее время. Надеемся, что впереди ещё много интересного!<br>
+    Материалы проекта можно использовать в некоммерческих целях со ссылкой на «Вологду 880», если не указано иное.<br>
+    Сайт использует Яндекс.Метрику для анализа посещаемости.<br>
+    «Вологда 880» · к 880-летию города, 2027<br>
+    Автор проекта — Андрей Лощилов. Контакты: <a href="https://vk.ru/id11709567">ВКонтакте</a> · <a href="mailto:aoloshhilov@yandex.ru">Почта</a> · <a href="../gallery.html">Галерея «Цветная память»</a> · <a href="../index.html">На главную</a>
+  </footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр обложки">
+  <button class="lb-prev" type="button" aria-label="Предыдущая обложка">‹</button>
+  <button class="lb-next" type="button" aria-label="Следующая обложка">›</button>
+  <button class="lb-close" type="button" aria-label="Закрыть">×</button>
+  <figure>
+    <img id="lb-img" alt="">
+    <figcaption><span id="lb-cap"></span><span class="hint">← → листать · Esc закрыть</span></figcaption>
+  </figure>
+</div>
+
+<div class="player" id="player">
+  <button class="p-toggle" id="p-toggle" type="button" aria-label="Воспроизвести">▶</button>
+  <div class="p-meta"><div class="p-num" id="p-num">01</div><div class="p-title" id="p-title">—</div></div>
+  <div class="p-bar" id="p-bar" role="slider" tabindex="0" aria-label="Перемотка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="p-fill" id="p-fill"></div></div>
+  <div class="p-time" id="p-time">0:00 / 0:00</div>
+  <a class="p-dl" id="p-dl" href="#" download aria-label="Скачать mp3 текущей песни"><span class="arw-d">↓</span></a>
+  <button class="p-step" id="p-back" type="button" aria-label="Назад на 10 секунд">−10</button>
+  <button class="p-step" id="p-fwd" type="button" aria-label="Вперёд на 10 секунд">+10</button>
+  <button class="p-skip" id="p-prev" type="button" aria-label="Предыдущая песня">‹</button>
+  <button class="p-skip" id="p-next" type="button" aria-label="Следующая песня">›</button>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".index a"));
+  var strip = document.querySelector(".index");
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("data-for")] = a; });
+
+  function activate(id) {
+    links.forEach(function (a) { a.classList.remove("on"); });
+    var a = byId[id];
+    if (!a) return;
+    a.classList.add("on");
+    var left = a.offsetLeft - strip.clientWidth / 2 + a.offsetWidth / 2;
+    strip.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }
+
+  var seen = {};
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+    var best = null, bestR = 0;
+    Object.keys(seen).forEach(function (k) { if (seen[k] > bestR) { bestR = seen[k]; best = k; } });
+    if (best) activate(best);
+  }, { rootMargin: "-64px 0px -45% 0px", threshold: [0.02, 0.15, 0.4, 0.75] });
+
+  document.querySelectorAll("section.song").forEach(function (s) { obs.observe(s); });
+  activate(links[0].getAttribute("data-for"));
+
+  var bar = document.getElementById("index-bar");
+  var toggle = document.getElementById("idx-toggle");
+  var sticky = false;
+  function setBar(open) {
+    bar.classList.toggle("open", open);
+    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function setSticky(v) {
+    if (v === sticky) return;
+    sticky = v;
+    suppressUntil = Date.now() + 350;
+    bar.classList.toggle("collapsed", v);
+    if (!v) setBar(false);
+  }
+  var lastY = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var suppressUntil = 0;
+  window.addEventListener("scroll", function () {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (Date.now() < suppressUntil) { lastY = y; return; }
+    var d = y - lastY;
+    if (y < 140) setSticky(false);
+    else if (d > 12) setSticky(true);
+    else if (d < -12) setSticky(false);
+    lastY = y;
+  }, { passive: true });
+  if (toggle) toggle.addEventListener("click", function () {
+    var open = !bar.classList.contains("open");
+    setBar(open);
+    if (open) {
+      var on = bar.querySelector(".index a.on");
+      if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
+    }
+  });
+  document.addEventListener("click", function (e) {
+    if (!bar.classList.contains("open")) return;
+    if (bar.contains(e.target)) return;
+    setBar(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && bar.classList.contains("open")) setBar(false);
+  });
+})();
+
+(function () {
+  var lb = document.getElementById("lb");
+  var lbImg = document.getElementById("lb-img");
+  var lbCap = document.getElementById("lb-cap");
+  var items = Array.prototype.slice.call(document.querySelectorAll(".zoom img"));
+  var idx = 0;
+  var lastFocus = null;
+
+  function show(i) {
+    idx = (i + items.length) % items.length;
+    var im = items[idx];
+    lbImg.src = im.getAttribute("data-full") || im.src;
+    lbImg.alt = im.alt;
+    lbCap.textContent = im.getAttribute("data-cap") || "";
+    lb.classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function close() {
+    lb.classList.remove("on");
+    lbImg.removeAttribute("src");
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  function step(d) { show(idx + d); }
+
+  items.forEach(function (im, i) {
+    im.parentNode.addEventListener("click", function () { lastFocus = im.parentNode; show(i); });
+  });
+
+  document.querySelector(".lb-close").addEventListener("click", close);
+  document.querySelector(".lb-prev").addEventListener("click", function () { step(-1); });
+  document.querySelector(".lb-next").addEventListener("click", function () { step(1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("on")) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+})();
+
+(function () {
+  var TRACKS = [{"num":"01","file":"../audio/modern/01.mp3","title":"Авторское предисловие"},{"num":"02","file":"../audio/modern/02.mp3","title":"Вологодский ветер"},{"num":"03","file":"../audio/modern/03.mp3","title":"В промокшей северной деревне"},{"num":"04","file":"../audio/modern/04.mp3","title":"Родилась я в Вологде, городе спокойном…"},{"num":"05","file":"../audio/modern/05.mp3","title":"Про Вологду"},{"num":"06","file":"../audio/modern/06.mp3","title":"Заказывайте экскурсии!"},{"num":"07","file":"../audio/modern/07.mp3","title":"Вологодские ритмы"},{"num":"08","file":"../audio/modern/08.mp3","title":"Нежность"},{"num":"09","file":"../audio/modern/09.mp3","title":"Навсегда"},{"num":"10","file":"../audio/modern/10.mp3","title":"Там, где свет не гаснет"},{"num":"11","file":"../audio/modern/11.mp3","title":"Письмо Вологде"},{"num":"12","file":"../audio/modern/12.mp3","title":"Северный звон"},{"num":"13","file":"../audio/modern/13.mp3","title":"Угли под снегом"},{"num":"14","file":"../audio/modern/14.mp3","title":"Год сдаёт квартиру"},{"num":"15","file":"../audio/modern/15.mp3","title":"Восемь-Восемь-Ноль!"}];
+  var TITLE = "Современность — Вологда 880";
+  var audio = new Audio();
+  var warmer = new Audio();
+  warmer.preload = "metadata";
+  var warmed = -1;
+  var cur = 0;
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".play"));
+  var toggle = document.getElementById("p-toggle");
+  var pNum = document.getElementById("p-num");
+  var pTitle = document.getElementById("p-title");
+  var bar = document.getElementById("p-bar");
+  var fill = document.getElementById("p-fill");
+  var timeEl = document.getElementById("p-time");
+  var pDl = document.getElementById("p-dl");
+  var userScrolledAt = 0;
+  var lastAuto = -1;
+
+  audio.preload = "none";
+  document.body.classList.add("has-player");
+
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function paint() {
+    var t = TRACKS[cur];
+    var playing = !!audio.src && !audio.paused;
+    pNum.textContent = t.num;
+    pTitle.textContent = t.title;
+    toggle.textContent = playing ? "❚❚" : "▶";
+    toggle.setAttribute("aria-label", playing ? "Пауза" : "Воспроизвести");
+    btns.forEach(function (b) {
+      var on = playing && +b.getAttribute("data-i") === cur;
+      b.classList.toggle("on", on);
+      b.querySelector(".ic").textContent = on ? "❚❚" : "▶";
+      b.querySelector(".plabel").textContent = on ? "Пауза" : "Слушать";
+    });
+    document.title = playing ? t.num + " · " + t.title + " — Вологда 880" : TITLE;
+  }
+
+  function meta() {
+    if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
+    var t = TRACKS[cur];
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: t.title,
+        artist: "Проект «Вологда-880»",
+        album: "Вологда 880 · к 880-летию города",
+        artwork: [{ src: "../img/modern/" + t.num + "cov.jpg", sizes: "1024x1024", type: "image/jpeg" }]
+      });
+    } catch (e) {}
+  }
+
+  function load(i) {
+    cur = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    audio.src = TRACKS[cur].file;
+    fill.style.width = "0%";
+    bar.setAttribute("aria-valuenow", "0");
+    timeEl.textContent = "0:00 / 0:00";
+    if (pDl) {
+      var t = TRACKS[cur];
+      pDl.href = t.file;
+      pDl.setAttribute("download", t.num + " - " + t.title.replace(/[\/:*?"<>|]/g, "").trim() + ".mp3");
+      pDl.setAttribute("aria-label", "Скачать mp3: " + t.title);
+    }
+    meta();
+    paint();
+  }
+
+  function play(i) {
+    if (i !== undefined && i !== cur) load(i);
+    else if (!audio.src) load(cur);
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { paint(); });
+  }
+
+  function togglePlay() {
+    if (!audio.src) { play(cur); return; }
+    if (audio.paused) play(); else audio.pause();
+  }
+
+  function seekBy(d) {
+    if (!audio.duration) return;
+    audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + d));
+  }
+
+  function scrollToCard(force) {
+    if (document.body.style.overflow === "hidden") return;
+    if (!force && Date.now() - userScrolledAt < 1600) return;
+    var sec = document.getElementById("s-" + TRACKS[cur].num);
+    if (!sec || !sec.scrollIntoView) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var before = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var target = Math.max(0, before + sec.getBoundingClientRect().top - 96);
+    var distinct = Math.abs(target - before);
+    if (reduce || distinct > 2500) {
+      try { window.scrollTo({ top: target, behavior: "instant" }); }
+      catch (e) { window.scrollTo(0, target); }
+    } else {
+      try {
+        sec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      } catch (e) {
+        sec.scrollIntoView();
+      }
+    }
+    window.setTimeout(function () {
+      var now = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (distinct > 4 && Math.abs(now - before) < 4) window.scrollTo(0, target);
+    }, 650);
+  }
+
+  function autoScroll() {
+    if (cur === lastAuto) return;
+    lastAuto = cur;
+    scrollToCard(false);
+  }
+
+  ["wheel", "touchmove"].forEach(function (ev) {
+    window.addEventListener(ev, function () { userScrolledAt = Date.now(); }, { passive: true });
+  });
+  window.addEventListener("keydown", function (e) {
+    if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) userScrolledAt = Date.now();
+  }, { passive: true });
+
+  audio.addEventListener("play", function () { paint(); autoScroll(); });
+  audio.addEventListener("pause", paint);
+  audio.addEventListener("ended", function () { play(cur + 1); });
+  audio.addEventListener("loadedmetadata", function () {
+    timeEl.textContent = "0:00 / " + fmt(audio.duration);
+  });
+  audio.addEventListener("timeupdate", function () {
+    var d = audio.duration || 0;
+    var r = d ? audio.currentTime / d : 0;
+    fill.style.width = (r * 100).toFixed(2) + "%";
+    bar.setAttribute("aria-valuenow", Math.round(r * 100));
+    timeEl.textContent = fmt(audio.currentTime) + " / " + fmt(d);
+  });
+
+  toggle.addEventListener("click", togglePlay);
+  document.getElementById("p-next").addEventListener("click", function () { play(cur + 1); });
+  document.getElementById("p-prev").addEventListener("click", function () {
+    if (audio.currentTime > 4) { audio.currentTime = 0; return; }
+    play(cur - 1);
+  });
+  document.getElementById("p-back").addEventListener("click", function () { seekBy(-10); });
+  document.getElementById("p-fwd").addEventListener("click", function () { seekBy(10); });
+
+  function warm(i) {
+    i = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    if (i === warmed) return;
+    warmed = i;
+    warmer.src = TRACKS[i].file;
+  }
+
+  btns.forEach(function (b) {
+    b.addEventListener("pointerenter", function () { warm(+b.getAttribute("data-i")); });
+    b.addEventListener("touchstart", function () { warm(+b.getAttribute("data-i")); }, { passive: true });
+    b.addEventListener("focus", function () { warm(+b.getAttribute("data-i")); });
+    b.addEventListener("click", function () {
+      var i = +b.getAttribute("data-i");
+      if (i === cur && audio.src && !audio.paused) { audio.pause(); return; }
+      play(i);
+    });
+  });
+
+  var listenAll = document.getElementById("listen-all");
+  if (listenAll) listenAll.addEventListener("click", function () { play(0); });
+
+  function seekAt(clientX) {
+    var r = bar.getBoundingClientRect();
+    if (!r.width || !audio.duration) return;
+    var ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    audio.currentTime = ratio * audio.duration;
+  }
+  bar.addEventListener("click", function (e) { seekAt(e.clientX); });
+  bar.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); seekBy(5); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); seekBy(-5); }
+  });
+
+  if ("mediaSession" in navigator) {
+    var handlers = {
+      play: function () { play(); },
+      pause: function () { audio.pause(); },
+      nexttrack: function () { play(cur + 1); },
+      previoustrack: function () { play(cur - 1); },
+      seekbackward: function () { seekBy(-10); },
+      seekforward: function () { seekBy(10); }
+    };
+    Object.keys(handlers).forEach(function (k) {
+      try { navigator.mediaSession.setActionHandler(k, handlers[k]); } catch (e) {}
+    });
+  }
+
+  load(0);
+})();
+</script>
+</body>
+</html>

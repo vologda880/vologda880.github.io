@@ -1,144 +1,167 @@
 {
-  "title": "Цветная память",
-  "subtitle": "Вологда в красках — от Софийского собора до улиц начала XX века.",
-  "items": [
-    {
-      "file": "img/001-rubezh-xvi-xvii-smirnov.jpg",
-      "year": "Рубеж XVI–XVII",
-      "title": "Вологда на рубеже XVI–XVII веков",
-      "note": "по картине Алексея Смирнова"
-    },
-    {
-      "file": "img/002-1571-vozvedenie-sobora-sofii.jpg",
-      "year": "1571",
-      "title": "Возведение Собора Софии",
-      "note": "модель"
-    },
-    {
-      "file": "img/003-1571-zavershenie-sobora-sofii.jpg",
-      "year": "1571",
-      "title": "Завершение постройки Собора Софии",
-      "note": "модель"
-    },
-    {
-      "file": "img/004-1850-dimitrievskaya-naberezhnaya.jpg",
-      "year": "1850",
-      "title": "Димитриевская набережная на закате",
-      "note": "с рисунка"
-    },
-    {
-      "file": "img/005-1850-rekonstrukciya-po-risunku.jpg",
-      "year": "1850",
-      "title": "Димитриевская набережная",
-      "note": "реконструкция по рисунку"
-    },
-    {
-      "file": "img/006-1853-sobornaya-gora.jpg",
-      "year": "1853",
-      "title": "Соборная гора",
-      "note": "с гравюры"
-    },
-    {
-      "file": "img/007-1858-vyhod-aleksandra-ii.jpg",
-      "year": "1858, 15 июня",
-      "title": "Выход Александра II из Софийского собора",
-      "note": ""
-    },
-    {
-      "file": "img/008-1891-moskovskaya-ulica-pristani.jpg",
-      "year": "1891",
-      "title": "Московская улица и пристани",
-      "note": ""
-    },
-    {
-      "file": "img/009-1891-fryazinovskaya-naberezhnaya.jpg",
-      "year": "1891",
-      "title": "Фрязиновская набережная и церковь Андрея Первозванного",
-      "note": ""
-    },
-    {
-      "file": "img/010-1899-zheleznodorozhniki-parovoz.jpg",
-      "year": "1899",
-      "title": "Группа железнодорожников около нового паровоза",
-      "note": ""
-    },
-    {
-      "file": "img/011-1900-e-zolotuha.jpg",
-      "year": "1900-е",
-      "title": "Золотуха около Сенной площади",
-      "note": ""
-    },
-    {
-      "file": "img/012-1900-e-okolo-vokzala.jpg",
-      "year": "1900-е",
-      "title": "Около вокзала",
-      "note": ""
-    },
-    {
-      "file": "img/013-1909-afanasevskaya-ploshchad.jpg",
-      "year": "1909",
-      "title": "Афанасьевская площадь, извозчики",
-      "note": ""
-    },
-    {
-      "file": "img/014-1909-moskovskaya-ulica.jpg",
-      "year": "1909",
-      "title": "Московская улица",
-      "note": ""
-    },
-    {
-      "file": "img/015-1910-kirillovskaya-ulica.jpg",
-      "year": "1910",
-      "title": "Кирилловская улица",
-      "note": ""
-    },
-    {
-      "file": "img/016-okolo-1910-iliinskaya-naberezhnaya.jpg",
-      "year": "Около 1910",
-      "title": "Ильинская набережная",
-      "note": ""
-    },
-    {
-      "file": "img/017-okolo-1910-bolshaya-kozlyonskaya.jpg",
-      "year": "Около 1910",
-      "title": "Улица Большая Козленская",
-      "note": ""
-    },
-    {
-      "file": "img/018-okolo-1910-pyatnickij-bulvar.jpg",
-      "year": "Около 1910",
-      "title": "Пятницкий бульвар",
-      "note": ""
-    },
-    {
-      "file": "img/019-1913-zator-lda.jpg",
-      "year": "1913, март",
-      "title": "Затор льда на излучине",
-      "note": ""
-    },
-    {
-      "file": "img/020-1914-sennaya-ploshchad.jpg",
-      "year": "1914",
-      "title": "Сенная площадь",
-      "note": ""
-    },
-    {
-      "file": "img/021-1915-moleben-placparadnaya.jpg",
-      "year": "1915",
-      "title": "Молебен на Плацпарадной площади перед отправкой на фронт",
-      "note": ""
-    },
-    {
-      "file": "img/022-1890-vid-na-sennuyu-ploshchad.jpg",
-      "year": "1890",
-      "title": "Вид на Сенную площадь с Московской улицы",
-      "note": ""
-    },
-    {
-      "file": "img/023-1890-e-perekrestok-blagoveshchenskaya-pyatnickaya.jpg",
-      "year": "1890-е",
-      "title": "Перекрёсток Большой Благовещенской и Пятницкой улиц",
-      "note": ""
-    }
-  ]
+    "title":  "Цветная память",
+    "subtitle":  "Вологда в красках — от Софийского собора до улиц начала XX века.",
+    "items":  [
+                  {
+                      "file":  "img/001gal.jpg",
+                      "year":  "Рубеж XVI–XVII",
+                      "title":  "Вологда на рубеже XVI–XVII веков",
+                      "note":  "по картине Алексея Смирнова",
+                      "oldFile":  "img/001-rubezh-xvi-xvii-smirnov.jpg"
+                  },
+                  {
+                      "file":  "img/002gal.jpg",
+                      "year":  "1571",
+                      "title":  "Возведение Собора Софии",
+                      "note":  "модель",
+                      "oldFile":  "img/002-1571-vozvedenie-sobora-sofii.jpg"
+                  },
+                  {
+                      "file":  "img/003gal.jpg",
+                      "year":  "1571",
+                      "title":  "Завершение постройки Собора Софии",
+                      "note":  "модель",
+                      "oldFile":  "img/003-1571-zavershenie-sobora-sofii.jpg"
+                  },
+                  {
+                      "file":  "img/004gal.jpg",
+                      "year":  "1850",
+                      "title":  "Димитриевская набережная на закате",
+                      "note":  "с рисунка",
+                      "oldFile":  "img/004-1850-dimitrievskaya-naberezhnaya.jpg"
+                  },
+                  {
+                      "file":  "img/005gal.jpg",
+                      "year":  "1850",
+                      "title":  "Димитриевская набережная",
+                      "note":  "реконструкция по рисунку",
+                      "oldFile":  "img/005-1850-rekonstrukciya-po-risunku.jpg"
+                  },
+                  {
+                      "file":  "img/006gal.jpg",
+                      "year":  "1853",
+                      "title":  "Соборная гора",
+                      "note":  "с гравюры",
+                      "oldFile":  "img/006-1853-sobornaya-gora.jpg"
+                  },
+                  {
+                      "file":  "img/007gal.jpg",
+                      "year":  "1858, 15 июня",
+                      "title":  "Выход Александра II из Софийского собора",
+                      "note":  "",
+                      "oldFile":  "img/007-1858-vyhod-aleksandra-ii.jpg"
+                  },
+                  {
+                      "file":  "img/008gal.jpg",
+                      "year":  "1891",
+                      "title":  "Московская улица и пристани",
+                      "note":  "",
+                      "oldFile":  "img/008-1891-moskovskaya-ulica-pristani.jpg"
+                  },
+                  {
+                      "file":  "img/009gal.jpg",
+                      "year":  "1891",
+                      "title":  "Фрязиновская набережная и церковь Андрея Первозванного",
+                      "note":  "",
+                      "oldFile":  "img/009-1891-fryazinovskaya-naberezhnaya.jpg"
+                  },
+                  {
+                      "file":  "img/010gal.jpg",
+                      "year":  "1899",
+                      "title":  "Группа железнодорожников около нового паровоза",
+                      "note":  "",
+                      "oldFile":  "img/010-1899-zheleznodorozhniki-parovoz.jpg"
+                  },
+                  {
+                      "file":  "img/011gal.jpg",
+                      "year":  "1900-е",
+                      "title":  "Золотуха около Сенной площади",
+                      "note":  "",
+                      "oldFile":  "img/011-1900-e-zolotuha.jpg"
+                  },
+                  {
+                      "file":  "img/012gal.jpg",
+                      "year":  "1900-е",
+                      "title":  "Около вокзала",
+                      "note":  "",
+                      "oldFile":  "img/012-1900-e-okolo-vokzala.jpg"
+                  },
+                  {
+                      "file":  "img/013gal.jpg",
+                      "year":  "1909",
+                      "title":  "Афанасьевская площадь, извозчики",
+                      "note":  "",
+                      "oldFile":  "img/013-1909-afanasevskaya-ploshchad.jpg"
+                  },
+                  {
+                      "file":  "img/014gal.jpg",
+                      "year":  "1909",
+                      "title":  "Московская улица",
+                      "note":  "",
+                      "oldFile":  "img/014-1909-moskovskaya-ulica.jpg"
+                  },
+                  {
+                      "file":  "img/015gal.jpg",
+                      "year":  "1910",
+                      "title":  "Кирилловская улица",
+                      "note":  "",
+                      "oldFile":  "img/015-1910-kirillovskaya-ulica.jpg"
+                  },
+                  {
+                      "file":  "img/016gal.jpg",
+                      "year":  "Около 1910",
+                      "title":  "Ильинская набережная",
+                      "note":  "",
+                      "oldFile":  "img/016-okolo-1910-iliinskaya-naberezhnaya.jpg"
+                  },
+                  {
+                      "file":  "img/017gal.jpg",
+                      "year":  "Около 1910",
+                      "title":  "Улица Большая Козленская",
+                      "note":  "",
+                      "oldFile":  "img/017-okolo-1910-bolshaya-kozlyonskaya.jpg"
+                  },
+                  {
+                      "file":  "img/018gal.jpg",
+                      "year":  "Около 1910",
+                      "title":  "Пятницкий бульвар",
+                      "note":  "",
+                      "oldFile":  "img/018-okolo-1910-pyatnickij-bulvar.jpg"
+                  },
+                  {
+                      "file":  "img/019gal.jpg",
+                      "year":  "1913, март",
+                      "title":  "Затор льда на излучине",
+                      "note":  "",
+                      "oldFile":  "img/019-1913-zator-lda.jpg"
+                  },
+                  {
+                      "file":  "img/020gal.jpg",
+                      "year":  "1914",
+                      "title":  "Сенная площадь",
+                      "note":  "",
+                      "oldFile":  "img/020-1914-sennaya-ploshchad.jpg"
+                  },
+                  {
+                      "file":  "img/021gal.jpg",
+                      "year":  "1915",
+                      "title":  "Молебен на Плацпарадной площади перед отправкой на фронт",
+                      "note":  "",
+                      "oldFile":  "img/021-1915-moleben-placparadnaya.jpg"
+                  },
+                  {
+                      "file":  "img/022gal.jpg",
+                      "year":  "1890",
+                      "title":  "Вид на Сенную площадь с Московской улицы",
+                      "note":  "",
+                      "oldFile":  "img/022-1890-vid-na-sennuyu-ploshchad.jpg"
+                  },
+                  {
+                      "file":  "img/023gal.jpg",
+                      "year":  "1890-е",
+                      "title":  "Перекрёсток Большой Благовещенской и Пятницкой улиц",
+                      "note":  "",
+                      "oldFile":  "img/023-1890-e-perekrestok-blagoveshchenskaya-pyatnickaya.jpg"
+                  }
+              ]
 }
