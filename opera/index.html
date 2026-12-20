@@ -253,6 +253,7 @@
   .soon-num { font-size: clamp(86px, 11vw, 150px); line-height: .9; color: rgba(232,220,196,.82); letter-spacing: -.04em; }
   .soon-label { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: #b99a5e; }
   .soon-text { font-size: 20px; line-height: 1.65; color: #e8dcc4; max-width: 680px; margin: 0; }
+  .draft-label { display: inline-block; margin: -18px 0 30px; padding: 5px 11px; border: 1px solid rgba(185,154,94,.5); color: #d3b273; font-size: 11.5px; letter-spacing: .22em; }
   @media (max-width: 900px) { .opera-note { padding: 20px 20px; } section.opera-soon { grid-template-columns: 1fr; gap: 28px; padding: 54px 0; } .soon-cover { position: static; max-width: 420px; aspect-ratio: auto; min-height: 180px; } .soon-num { font-size: 76px; } }
 </style>
 </head>
@@ -263,7 +264,7 @@
     <h1>Белоризцы</h1>
     <div class="opera-note">
       <div class="opera-note-k">Мини-рок-опера в семи частях · Вологда, 1612</div>
-      <p>«Белоризцы» — мини-рок-опера о Вологде 1612 года. Работа над альбомом идёт каждый день. Аудио появится только после того, как альбом будет готов полностью. Первые четыре части уже открыты — обложки и тексты; пятая–седьмая показаны как анонсы, их обложки и либретто появятся позже. Следите за ходом работы.</p>
+      <p>«Белоризцы» — мини-рок-опера о Вологде 1612 года. Работа над альбомом идёт каждый день. Аудио появится только после того, как альбом будет готов полностью. Первые четыре части уже открыты — обложки и тексты; пятая — обложка и черновик либретто; шестая и седьмая показаны как анонсы, их обложки и либретто появятся позже. Следите за ходом работы.</p>
     </div>
     <div class="hero-listen">
       <a class="listen-all" href="../index.html"><span class="ic">←</span><span>На главную</span></a>
@@ -429,16 +430,49 @@
       <div class="nav-next"><a class="next" href="#opera-05"><span class="next-k">дальше</span> 05 · Их было лишь двое <span class="arw">→</span></a></div>
     </div>
   </section>
-  <section class="song opera-soon" id="opera-05">
-    <div class="soon-cover" aria-hidden="true">
-      <span class="soon-num">05</span>
-      <span class="soon-label">в работе</span>
+  <section class="song" id="opera-05">
+    <div class="cover">
+      <button class="zoom" type="button" aria-label="Открыть обложку в полном размере: Их было лишь двое">
+        <img src="../img/opera/05th.jpg" srcset="../img/opera/05th.jpg 512w, ../img/opera/05cov.jpg 1024w" sizes="(max-width: 900px) 92vw, 400px" data-full="../img/opera/05cov.jpg" data-cap="05 · Их было лишь двое" alt="Их было лишь двое — обложка" width="1024" height="1024" decoding="async" loading="lazy">
+      </button>
     </div>
     <div class="body">
-      <div class="num">Часть 05 · в работе</div>
+      <div class="num">Часть 05</div>
       <h2>Их было лишь двое</h2>
-      <div class="sig">DJ МУЛЬТИ, Андрей Лощилов · обложка и либретто готовятся</div>
-      <p class="soon-text">Белоризцы выходят из ворот навстречу войску. Бой, победа и гибель под сосной у Введенской церкви — цена спасения города.</p>
+      <div class="sig">DJ МУЛЬТИ, Андрей Лощилов · текст и обложка</div>
+      <div class="draft-label">(ЧЕРНОВИК)</div>
+      <div class="block">
+        <div class="blabel">Куплет 1 (Первый в белом)</div>
+        <div class="btext">Ворота открыты — за ними снег,<br>За нами — стена и дым.<br>Нас двое — и голос один на двоих:<br>И мы выходим за ним.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев (Первый в белом и боевой хор)</div>
+        <div class="btext">Двое в белом — в бой!<br>Двое в белом — вперёд!<br>Вражья рать не пройдёт —<br>Город не падёт!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 2 (Первый в белом)</div>
+        <div class="btext">Вражья рать наступает — копьё и щит,<br>Вражья рать наступает — земля дрожит.<br>Двое в белом шагнули — и дрогнул строй:<br>Бьют с плеча — и валится враг стеной.<br><i class="gap"></i><br>Великое множество пало в снегу,<br>Остальные бежали, не чуя ног.<br>А двое стояли на белом кругу —<br>И свет от них шёл — и враг изнемог.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Припев (Первый в белом и боевой хор)</div>
+        <div class="btext">Двое в белом — в бой!<br>Двое в белом — вперёд!<br>Вражья рать не пройдёт —<br>Город не падёт!</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 3 (хор горожан)</div>
+        <div class="btext">Побежали вологжане — не сдержать,<br>Побежали с поля, не смея дышать.<br>А навстречу им — двое в белом стоят,<br>И один голос крикнул: «Назад!»<br><i class="gap"></i><br>И вернулись вологжане, сомкнули строй,<br>И пошли за белоризцами в последний бой.<br>Где ступали они — там ложилась рать,<br>А где встали — того уже было не отнять.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Бридж (голоса летописей, низкий мужской хор)</div>
+        <div class="btext">Одни говорят: мечи.<br>Другие: палицы железные.<br>А третьи: дубины простые.<br>Но все говорят: они вышли.<br><i class="gap"></i><br>Одни говорят: доспехи.<br>Другие: белые ризы.<br>Но все говорят: они были —<br>И враг побежал от них.<br><i class="gap"></i><br>Летописи молчат о них —<br>Но стены стоят до сих пор.<br>И помнит их город — без имён.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Куплет 4 (Первый в белом, тише)</div>
+        <div class="btext">Стихла сеча. И вражья рать побежала.<br>Поднимался рассвет над стеной.<br>Люди вышли искать, чтоб сказать им «спасибо»,<br>И нашли их под сосной.<br><i class="gap"></i><br>У Введенской церкви, в снегу, у сосны,<br>Оба рядом лежали, как будто уснули.<br>Белый снег на плечах.<br>Их имён не узнали. Назвали по одежде —<br>Белоризцы. И город хранит<br>Этот белый свет над стеною,<br>Пока сам он стоит.</div>
+      </div>
+      <div class="block">
+        <div class="blabel">Финал (Первый в белом, боевой хор и хор горожан)</div>
+        <div class="btext">Двое в белом — в бой!<br>Двое в белом — вперёд!<br>Вражья рать не пройдёт —<br>Город не падёт!<br><i class="gap"></i><br>Свет над градом —<br>И город стоит.</div>
+      </div>
       <div class="nav-next"><a class="next" href="#opera-06"><span class="next-k">дальше</span> 06 · Свет над градом <span class="arw">→</span></a></div>
     </div>
   </section>
