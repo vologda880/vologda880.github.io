@@ -266,9 +266,10 @@
     <div class="opera-authors">Авторы: DJ МУЛЬТИ, Андрей Лощилов</div>
     <div class="opera-note">
       <div class="opera-note-k">Премьерная версия · Рок-опера в семи частях · Вологда, 1612</div>
-      <p>«Белоризцы» — рок-опера о Вологде 1612 года. Работа над альбомом идёт каждый день. Аудио появится только после того, как альбом будет готов полностью. Все семь частей открыты: обложки и либретто уже на сайте. Следите за ходом работы.</p>
+      <p>«Белоризцы» — рок-опера о Вологде 1612 года. Все семь частей уже на сайте: слушайте аудио, смотрите обложки и читайте либретто.</p>
     </div>
     <div class="hero-listen">
+      <button class="listen-all" id="listen-all" type="button" aria-label="Слушать оперу с первой части"><span class="ic">▶</span><span>Слушать всю оперу</span></button>
       <a class="listen-all" href="../index.html"><span class="ic">←</span><span>На главную</span></a>
       <a class="listen-all" href="../suite/index.html"><span>Сюита</span></a>
       <a class="listen-all" href="../modern/index.html"><span>Современность</span></a>
@@ -279,7 +280,8 @@
 
 <div class="index-bar" id="index-bar">
   <div class="wrap idx-row">
-    <nav class="index" aria-label="Части оперы"><a href="#opera-01">01</a><a href="#opera-02">02</a><a href="#opera-03">03</a><a href="#opera-04">04</a><a href="#opera-05">05</a><a href="#opera-06">06</a><a href="#opera-07">07</a></nav>
+    <button class="idx-toggle" id="idx-toggle" type="button" aria-expanded="false" aria-controls="idx-nav">Содержание</button>
+    <nav class="index" id="idx-nav" aria-label="Части оперы"><a href="#opera-01" data-for="opera-01">01</a><a href="#opera-02" data-for="opera-02">02</a><a href="#opera-03" data-for="opera-03">03</a><a href="#opera-04" data-for="opera-04">04</a><a href="#opera-05" data-for="opera-05">05</a><a href="#opera-06" data-for="opera-06">06</a><a href="#opera-07" data-for="opera-07">07</a></nav>
   </div>
 </div>
 
@@ -293,6 +295,9 @@
     <div class="body">
       <div class="num">Часть 01</div>
       <h2>Зимняя ночь</h2>
+      <div class="listen">
+        <button class="play" type="button" data-i="0" aria-label="Слушать: Зимняя ночь"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Над Вологдой — зимняя ночь.<br>У стен затаилась несметная рать.<br>У города нет воевод и дружины —<br>Стенам уже не стоять.</div>
@@ -325,6 +330,9 @@
     <div class="body">
       <div class="num">Часть 02</div>
       <h2>Голос из скудельницы</h2>
+      <div class="listen">
+        <button class="play" type="button" data-i="1" aria-label="Слушать: Голос из скудельницы"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1</div>
         <div class="btext">Нас не звали по имени,<br>Нас не вписали в поминанье.<br>Мы лежим за городской стеной —<br>Слышим, как дышит город ночной.</div>
@@ -365,6 +373,9 @@
     <div class="body">
       <div class="num">Часть 03</div>
       <h2>Трое видели</h2>
+      <div class="listen">
+        <button class="play" type="button" data-i="2" aria-label="Слушать: Трое видели"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1 (Инок Евфимий)</div>
         <div class="btext">Инок Евфимий в ночной тишине<br>Свечку зажёг у окна.<br>Видит — два мужа идут по стене,<br>Тихо несут бревно.<br>Старец Димитрий идёт впереди,<br>Хмурый как ночь и с седой бородой.<br>Двое в белом — позади,<br>Следом идут чередой.</div>
@@ -397,6 +408,9 @@
     <div class="body">
       <div class="num">Часть 04</div>
       <h2>Бревно к стене</h2>
+      <div class="listen">
+        <button class="play" type="button" data-i="3" aria-label="Слушать: Бревно к стене"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1 (Первый в белом)</div>
         <div class="btext">Город не спит — город бьётся,<br>Рать у ворот наступает.<br>Тараном бьют на мосту,<br>Стрелы поют на лету.<br>Пламя гудит на стене,<br>Тени дрожат в огне.<br>Кто-то кричит со стены:<br>«Некому стену держать!»</div>
@@ -437,6 +451,9 @@
     <div class="body">
       <div class="num">Часть 05</div>
       <h2>Их было лишь двое</h2>
+      <div class="listen">
+        <button class="play" type="button" data-i="4" aria-label="Слушать: Их было лишь двое"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Куплет 1 (Первый в белом)</div>
         <div class="btext">Ворота открыты — за ними снег,<br>А сзади — стена и дым.<br>Нас двое — и голос один на двоих:<br>И мы выходим за ним.</div>
@@ -481,6 +498,9 @@
     <div class="body">
       <div class="num">Часть 06</div>
       <h2>Свет над градом</h2>
+      <div class="listen">
+        <button class="play" type="button" data-i="5" aria-label="Слушать: Свет над градом"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Хор (низкий церковный, торжественно)</div>
         <div class="btext">Свет над градом, свет над водой,<br>Двое в белом идут стеной.</div>
@@ -521,6 +541,9 @@
     <div class="body">
       <div class="num">Часть 07</div>
       <h2>Имя</h2>
+      <div class="listen">
+        <button class="play" type="button" data-i="6" aria-label="Слушать: Имя"><span class="ic">▶</span><span class="plabel">Слушать</span></button>
+      </div>
       <div class="block">
         <div class="blabel">Полуречитатив (Сказитель)</div>
         <div class="btext">Без покаяния, без причастия, неотпетые,<br>В убогом доме лежали они.<br>Больше не лежать им неприкаянными в яме —<br>С честию преданы земле.</div>
@@ -571,7 +594,88 @@
   </figure>
 </div>
 
+<div class="player" id="player">
+  <button class="p-toggle" id="p-toggle" type="button" aria-label="Воспроизвести">▶</button>
+  <div class="p-meta"><div class="p-num" id="p-num">01</div><div class="p-title" id="p-title">—</div></div>
+  <div class="p-bar" id="p-bar" role="slider" tabindex="0" aria-label="Перемотка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="p-fill" id="p-fill"></div></div>
+  <div class="p-time" id="p-time">0:00 / 0:00</div>
+  <a class="p-dl" id="p-dl" href="#" download aria-label="Скачать mp3 текущей части"><span class="arw-d">↓</span></a>
+  <button class="p-step" id="p-back" type="button" aria-label="Назад на 10 секунд">−10</button>
+  <button class="p-step" id="p-fwd" type="button" aria-label="Вперёд на 10 секунд">+10</button>
+  <button class="p-skip" id="p-prev" type="button" aria-label="Предыдущая часть">‹</button>
+  <button class="p-skip" id="p-next" type="button" aria-label="Следующая часть">›</button>
+</div>
+
 <script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".index a"));
+  var strip = document.querySelector(".index");
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("data-for")] = a; });
+
+  function activate(id) {
+    links.forEach(function (a) { a.classList.remove("on"); });
+    var a = byId[id];
+    if (!a) return;
+    a.classList.add("on");
+    var left = a.offsetLeft - strip.clientWidth / 2 + a.offsetWidth / 2;
+    strip.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }
+
+  var seen = {};
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+    var best = null, bestR = 0;
+    Object.keys(seen).forEach(function (k) { if (seen[k] > bestR) { bestR = seen[k]; best = k; } });
+    if (best) activate(best);
+  }, { rootMargin: "-64px 0px -45% 0px", threshold: [0.02, 0.15, 0.4, 0.75] });
+
+  document.querySelectorAll("section.song").forEach(function (s) { obs.observe(s); });
+  activate(links[0].getAttribute("data-for"));
+
+  var bar = document.getElementById("index-bar");
+  var toggle = document.getElementById("idx-toggle");
+  var sticky = false;
+  function setBar(open) {
+    bar.classList.toggle("open", open);
+    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function setSticky(v) {
+    if (v === sticky) return;
+    sticky = v;
+    suppressUntil = Date.now() + 350;
+    bar.classList.toggle("collapsed", v);
+    if (!v) setBar(false);
+  }
+  var lastY = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var suppressUntil = 0;
+  window.addEventListener("scroll", function () {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (Date.now() < suppressUntil) { lastY = y; return; }
+    var d = y - lastY;
+    if (y < 140) setSticky(false);
+    else if (d > 12) setSticky(true);
+    else if (d < -12) setSticky(false);
+    lastY = y;
+  }, { passive: true });
+  if (toggle) toggle.addEventListener("click", function () {
+    var open = !bar.classList.contains("open");
+    setBar(open);
+    if (open) {
+      var on = bar.querySelector(".index a.on");
+      if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
+    }
+  });
+  document.addEventListener("click", function (e) {
+    if (!bar.classList.contains("open")) return;
+    if (bar.contains(e.target)) return;
+    setBar(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && bar.classList.contains("open")) setBar(false);
+  });
+})();
+
 (function () {
   var lb = document.getElementById("lb");
   var lbImg = document.getElementById("lb-img");
@@ -612,6 +716,207 @@
     else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
   });
+})();
+
+(function () {
+  var TRACKS = [{"num":"01","file":"../audio/opera/01.mp3","title":"Зимняя ночь"},{"num":"02","file":"../audio/opera/02.mp3","title":"Голос из скудельницы"},{"num":"03","file":"../audio/opera/03.mp3","title":"Трое видели"},{"num":"04","file":"../audio/opera/04.mp3","title":"Бревно к стене"},{"num":"05","file":"../audio/opera/05.mp3","title":"Их было лишь двое"},{"num":"06","file":"../audio/opera/06.mp3","title":"Свет над градом"},{"num":"07","file":"../audio/opera/07.mp3","title":"Имя"}];
+  var TITLE = "Белоризцы — Вологда 880";
+  var audio = new Audio();
+  var warmer = new Audio();
+  warmer.preload = "metadata";
+  var warmed = -1;
+  var cur = 0;
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".play"));
+  var toggle = document.getElementById("p-toggle");
+  var pNum = document.getElementById("p-num");
+  var pTitle = document.getElementById("p-title");
+  var bar = document.getElementById("p-bar");
+  var fill = document.getElementById("p-fill");
+  var timeEl = document.getElementById("p-time");
+  var pDl = document.getElementById("p-dl");
+  var userScrolledAt = 0;
+  var lastAuto = -1;
+
+  audio.preload = "none";
+  document.body.classList.add("has-player");
+
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function paint() {
+    var t = TRACKS[cur];
+    var playing = !!audio.src && !audio.paused;
+    pNum.textContent = t.num;
+    pTitle.textContent = t.title;
+    toggle.textContent = playing ? "❚❚" : "▶";
+    toggle.setAttribute("aria-label", playing ? "Пауза" : "Воспроизвести");
+    btns.forEach(function (b) {
+      var on = playing && +b.getAttribute("data-i") === cur;
+      b.classList.toggle("on", on);
+      b.querySelector(".ic").textContent = on ? "❚❚" : "▶";
+      b.querySelector(".plabel").textContent = on ? "Пауза" : "Слушать";
+    });
+    document.title = playing ? t.num + " · " + t.title + " — Вологда 880" : TITLE;
+  }
+
+  function meta() {
+    if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
+    var t = TRACKS[cur];
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: t.title,
+        artist: "Проект «Вологда-880»",
+        album: "Вологда 880 · к 880-летию города",
+        artwork: [{ src: "../img/opera/" + t.num + "cov.jpg", sizes: "1024x1024", type: "image/jpeg" }]
+      });
+    } catch (e) {}
+  }
+
+  function load(i) {
+    cur = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    audio.src = TRACKS[cur].file;
+    fill.style.width = "0%";
+    bar.setAttribute("aria-valuenow", "0");
+    timeEl.textContent = "0:00 / 0:00";
+    if (pDl) {
+      var t = TRACKS[cur];
+      pDl.href = t.file;
+      pDl.setAttribute("download", t.num + " - " + t.title.replace(/[\/:*?"<>|]/g, "").trim() + ".mp3");
+      pDl.setAttribute("aria-label", "Скачать mp3: " + t.title);
+    }
+    meta();
+    paint();
+  }
+
+  function play(i) {
+    if (i !== undefined && i !== cur) load(i);
+    else if (!audio.src) load(cur);
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { paint(); });
+  }
+
+  function togglePlay() {
+    if (!audio.src) { play(cur); return; }
+    if (audio.paused) play(); else audio.pause();
+  }
+
+  function seekBy(d) {
+    if (!audio.duration) return;
+    audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + d));
+  }
+
+  function scrollToCard(force) {
+    if (document.body.style.overflow === "hidden") return;
+    if (!force && Date.now() - userScrolledAt < 1600) return;
+    var sec = document.getElementById("opera-" + TRACKS[cur].num);
+    if (!sec || !sec.scrollIntoView) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var before = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var target = Math.max(0, before + sec.getBoundingClientRect().top - 96);
+    var distinct = Math.abs(target - before);
+    if (reduce || distinct > 2500) {
+      try { window.scrollTo({ top: target, behavior: "instant" }); }
+      catch (e) { window.scrollTo(0, target); }
+    } else {
+      try {
+        sec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      } catch (e) {
+        sec.scrollIntoView();
+      }
+    }
+    window.setTimeout(function () {
+      var now = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (distinct > 4 && Math.abs(now - before) < 4) window.scrollTo(0, target);
+    }, 650);
+  }
+
+  function autoScroll() {
+    if (cur === lastAuto) return;
+    lastAuto = cur;
+    scrollToCard(false);
+  }
+
+  ["wheel", "touchmove"].forEach(function (ev) {
+    window.addEventListener(ev, function () { userScrolledAt = Date.now(); }, { passive: true });
+  });
+  window.addEventListener("keydown", function (e) {
+    if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) userScrolledAt = Date.now();
+  }, { passive: true });
+
+  audio.addEventListener("play", function () { paint(); autoScroll(); });
+  audio.addEventListener("pause", paint);
+  audio.addEventListener("ended", function () { play(cur + 1); });
+  audio.addEventListener("loadedmetadata", function () {
+    timeEl.textContent = "0:00 / " + fmt(audio.duration);
+  });
+  audio.addEventListener("timeupdate", function () {
+    var d = audio.duration || 0;
+    var r = d ? audio.currentTime / d : 0;
+    fill.style.width = (r * 100).toFixed(2) + "%";
+    bar.setAttribute("aria-valuenow", Math.round(r * 100));
+    timeEl.textContent = fmt(audio.currentTime) + " / " + fmt(d);
+  });
+
+  toggle.addEventListener("click", togglePlay);
+  document.getElementById("p-next").addEventListener("click", function () { play(cur + 1); });
+  document.getElementById("p-prev").addEventListener("click", function () {
+    if (audio.currentTime > 4) { audio.currentTime = 0; return; }
+    play(cur - 1);
+  });
+  document.getElementById("p-back").addEventListener("click", function () { seekBy(-10); });
+  document.getElementById("p-fwd").addEventListener("click", function () { seekBy(10); });
+
+  function warm(i) {
+    i = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    if (i === warmed) return;
+    warmed = i;
+    warmer.src = TRACKS[i].file;
+  }
+
+  btns.forEach(function (b) {
+    b.addEventListener("pointerenter", function () { warm(+b.getAttribute("data-i")); });
+    b.addEventListener("touchstart", function () { warm(+b.getAttribute("data-i")); }, { passive: true });
+    b.addEventListener("focus", function () { warm(+b.getAttribute("data-i")); });
+    b.addEventListener("click", function () {
+      var i = +b.getAttribute("data-i");
+      if (i === cur && audio.src && !audio.paused) { audio.pause(); return; }
+      play(i);
+    });
+  });
+
+  var listenAll = document.getElementById("listen-all");
+  if (listenAll) listenAll.addEventListener("click", function () { play(0); });
+
+  function seekAt(clientX) {
+    var r = bar.getBoundingClientRect();
+    if (!r.width || !audio.duration) return;
+    var ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    audio.currentTime = ratio * audio.duration;
+  }
+  bar.addEventListener("click", function (e) { seekAt(e.clientX); });
+  bar.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); seekBy(5); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); seekBy(-5); }
+  });
+
+  if ("mediaSession" in navigator) {
+    var handlers = {
+      play: function () { play(); },
+      pause: function () { audio.pause(); },
+      nexttrack: function () { play(cur + 1); },
+      previoustrack: function () { play(cur - 1); },
+      seekbackward: function () { seekBy(-10); },
+      seekforward: function () { seekBy(10); }
+    };
+    Object.keys(handlers).forEach(function (k) {
+      try { navigator.mediaSession.setActionHandler(k, handlers[k]); } catch (e) {}
+    });
+  }
+
+  load(0);
 })();
 </script>
 </body>
