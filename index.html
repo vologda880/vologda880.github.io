@@ -36,6 +36,9 @@
   a.plaque:hover, a.plaque:focus-visible { transform: translateY(-3px); border-color: #b99a5e; color: #fff; outline: none; }
   a.plaque:hover::before, a.plaque:focus-visible::before { background: linear-gradient(155deg, rgba(10,17,29,.80), rgba(10,17,29,.44) 55%, rgba(10,17,29,.74)); }
   .plaque.locked::before { background: linear-gradient(155deg, rgba(10,17,29,.86), rgba(10,17,29,.66)); }
+  .opera-plaque { background-image: url('img/opera/plaque.jpg'); background-image: -webkit-image-set(url('img/opera/plaque.webp') type('image/webp'), url('img/opera/plaque.jpg') type('image/jpeg')); background-image: image-set(url('img/opera/plaque.webp') type('image/webp'), url('img/opera/plaque.jpg') type('image/jpeg')); background-position: 58% center; }
+  .opera-plaque::before { background: linear-gradient(100deg, rgba(10,17,29,.95) 0%, rgba(10,17,29,.82) 40%, rgba(10,17,29,.34) 74%, rgba(10,17,29,.44) 100%); }
+  a.opera-plaque:hover::before, a.opera-plaque:focus-visible::before { background: linear-gradient(100deg, rgba(10,17,29,.87) 0%, rgba(10,17,29,.68) 40%, rgba(10,17,29,.16) 74%, rgba(10,17,29,.28) 100%); }
   .plaque .k { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #b99a5e; margin-bottom: 18px; }
   .plaque h2 { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.08; font-weight: normal; margin: 0 0 12px; }
   .plaque p { font-size: 15px; line-height: 1.55; color: #c1b49a; margin: 0; }
@@ -75,7 +78,7 @@
       </div>
       <span class="badge">Слушать →</span>
     </a>
-    <a class="plaque" href="opera/index.html" style="background-image:url('img/opera/04cov.jpg')">
+    <a class="plaque opera-plaque" href="opera/index.html">
       <div>
         <div class="k">Направление III · 7 частей</div>
         <h2>Белоризцы</h2>
